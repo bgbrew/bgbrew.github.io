@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img">
+  <polygon points="540.0,216.0 810.1,412.2 706.9,729.8 373.1,729.8 269.9,412.2" fill="none" stroke="#DBD2C7" stroke-width="1.7" stroke-linejoin="round"/>
+  <polygon points="540.0,272.8 756.1,429.8 673.5,683.8 406.5,683.8 323.9,429.8" fill="none" stroke="#DBD2C7" stroke-width="1.7" stroke-linejoin="round"/>
+  <polygon points="540.0,329.6 702.1,447.3 640.2,637.9 439.8,637.9 377.9,447.3" fill="none" stroke="#DBD2C7" stroke-width="1.7" stroke-linejoin="round"/>
+  <polygon points="540.0,386.4 648.0,464.9 606.8,591.9 473.2,591.9 432.0,464.9" fill="none" stroke="#DBD2C7" stroke-width="1.7" stroke-linejoin="round"/>
+  <polygon points="540.0,443.2 594.0,482.4 573.4,546.0 506.6,546.0 486.0,482.4" fill="none" stroke="#DBD2C7" stroke-width="1.7" stroke-linejoin="round"/>
+  <line x1="540.0" y1="500.0" x2="540.0" y2="216.0" stroke="#DBD2C7" stroke-width="1.7"/>
+  <line x1="540.0" y1="500.0" x2="810.1" y2="412.2" stroke="#DBD2C7" stroke-width="1.7"/>
+  <line x1="540.0" y1="500.0" x2="706.9" y2="729.8" stroke="#DBD2C7" stroke-width="1.7"/>
+  <line x1="540.0" y1="500.0" x2="373.1" y2="729.8" stroke="#DBD2C7" stroke-width="1.7"/>
+  <line x1="540.0" y1="500.0" x2="269.9" y2="412.2" stroke="#DBD2C7" stroke-width="1.7"/>
+  <text x="556.0" y="216.0" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="32" font-weight="500" dominant-baseline="central">5</text>
+  <text x="556.0" y="272.8" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="32" font-weight="500" dominant-baseline="central">4</text>
+  <text x="556.0" y="329.6" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="32" font-weight="500" dominant-baseline="central">3</text>
+  <text x="556.0" y="386.4" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="32" font-weight="500" dominant-baseline="central">2</text>
+  <text x="556.0" y="443.2" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="32" font-weight="500" dominant-baseline="central">1</text>
+  <polygon points="540.0,386.4 810.1,412.2 673.5,683.8 373.1,729.8 432.0,464.9" fill="#8E2AFE" fill-opacity="0.17" stroke="#8E2AFE" stroke-width="6.0" stroke-linejoin="round"/>
+  <line x1="540.0" y1="188.0" x2="540.0" y2="386.4" stroke="#CFC5B8" stroke-width="1.6" stroke-dasharray="5 7"/>
+  <circle cx="540.0" cy="386.4" r="15.5" fill="#8E2AFE"/>
+  <line x1="789.2" y1="419.0" x2="810.1" y2="412.2" stroke="#CFC5B8" stroke-width="1.6" stroke-dasharray="5 7"/>
+  <circle cx="810.1" cy="412.2" r="15.5" fill="#8E2AFE"/>
+  <line x1="738.1" y1="772.6" x2="673.5" y2="683.8" stroke="#CFC5B8" stroke-width="1.6" stroke-dasharray="5 7"/>
+  <circle cx="673.5" cy="683.8" r="15.5" fill="#8E2AFE"/>
+  <line x1="341.9" y1="772.6" x2="373.1" y2="729.8" stroke="#CFC5B8" stroke-width="1.6" stroke-dasharray="5 7"/>
+  <circle cx="373.1" cy="729.8" r="15.5" fill="#8E2AFE"/>
+  <line x1="290.8" y1="419.0" x2="432.0" y2="464.9" stroke="#CFC5B8" stroke-width="1.6" stroke-dasharray="5 7"/>
+  <circle cx="432.0" cy="464.9" r="15.5" fill="#8E2AFE"/>
+  <circle cx="540.0" cy="150.0" r="32.0" fill="#8E2AFE"/>
+  <text x="540.0" y="152.0" fill="#FFFFFF" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="54" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+  <circle cx="825.3" cy="407.3" r="32.0" fill="#8E2AFE"/>
+  <text x="825.3" y="409.3" fill="#FFFFFF" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="54" font-weight="700" text-anchor="middle" dominant-baseline="central">5</text>
+  <circle cx="760.4" cy="803.4" r="32.0" fill="#8E2AFE"/>
+  <text x="760.4" y="805.4" fill="#FFFFFF" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="54" font-weight="700" text-anchor="middle" dominant-baseline="central">4</text>
+  <circle cx="319.6" cy="803.4" r="32.0" fill="#8E2AFE"/>
+  <text x="319.6" y="805.4" fill="#FFFFFF" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="54" font-weight="700" text-anchor="middle" dominant-baseline="central">5</text>
+  <circle cx="254.7" cy="407.3" r="32.0" fill="#8E2AFE"/>
+  <text x="254.7" y="409.3" fill="#FFFFFF" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="54" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+  <text x="540.0" y="62.0" fill="#33251A" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="44" font-weight="800" letter-spacing="-0.5" text-anchor="middle">Sweetness</text>
+  <text x="540.0" y="105.0" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="24" font-weight="400" text-anchor="middle">how sweet it tastes</text>
+  <text x="192.7" y="396.0" fill="#33251A" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="44" font-weight="800" letter-spacing="-0.5" text-anchor="end">Body</text>
+  <text x="192.7" y="436.0" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="24" font-weight="400" text-anchor="end">weight and</text>
+  <text x="192.7" y="468.0" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="24" font-weight="400" text-anchor="end">mouthfeel</text>
+  <text x="883.3" y="396.0" fill="#33251A" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="44" font-weight="800" letter-spacing="-0.5" text-anchor="start">Acidity</text>
+  <text x="883.3" y="436.0" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="24" font-weight="400" text-anchor="start">brightness and</text>
+  <text x="883.3" y="468.0" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="24" font-weight="400" text-anchor="start">tartness</text>
+  <text x="319.6" y="878.0" fill="#33251A" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="44" font-weight="800" letter-spacing="-0.5" text-anchor="middle">Aroma</text>
+  <text x="319.6" y="918.0" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="24" font-weight="400" text-anchor="middle">fruit, grain and</text>
+  <text x="319.6" y="950.0" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="24" font-weight="400" text-anchor="middle">herbal notes</text>
+  <text x="760.4" y="878.0" fill="#33251A" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="44" font-weight="800" letter-spacing="-0.5" text-anchor="middle">Umami</text>
+  <text x="760.4" y="918.0" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="24" font-weight="400" text-anchor="middle">savoury depth from</text>
+  <text x="760.4" y="950.0" fill="#8C8C8C" font-family="Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif" font-size="24" font-weight="400" text-anchor="middle">rice and fermentation</text>
+</svg>
