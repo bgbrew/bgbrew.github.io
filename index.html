@@ -512,22 +512,38 @@
   .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
   .js .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+  /* ── 언어 전환 (KR / EN) ── */
+  .lang{display:flex;align-items:center;gap:5px;font-family:var(--display);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,245,240,.42)}
+  .lang button{background:none;border:0;padding:3px 1px;margin:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;transition:color .2s ease}
+  .lang button:hover{color:rgba(246,245,240,.88)}
+  .lang button.is-on{color:var(--cream);box-shadow:inset 0 -1px 0 var(--sage-light)}
+  .lang .sep{color:rgba(246,245,240,.2);font-size:10px}
+  .menu-lang{margin-top:24px;font-size:13px;letter-spacing:.16em}
+  @media (min-width:1000px){.menu-lang{display:none}}
+  html[lang="en"]{--kr-display:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif}
+  html[lang="en"] .nav a .kr,
+  html[lang="en"] .menu li a b,
+  html[lang="en"] .quick .kr{display:none}
+  html[lang="en"] .hero-title,
+  html[lang="en"] .sec-title .kr,
+  html[lang="en"] .quote{letter-spacing:-.005em}
 </style>
 </head>
 <body>
-<a href="#main" class="skip">본문으로 건너뛰기</a>
+<a href="#main" class="skip" data-en="Skip to content">본문으로 건너뛰기</a>
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="범계주조 홈">
+    <a class="brand" href="#top" aria-label="Beomgye Brewery home" data-en-aria-label="Beomgye Brewery home">
       <span class="mark"><img src="img/logo-tiger.png" alt="" width="27" height="29"></span>
       <span class="brand-txt">
         <img src="img/logo-wordmark-name-light.png" alt="BEOMGYE BREWERY" width="160" height="16">
-        <span class="brand-kr">범계주조 · ANYANG</span>
+        <span class="brand-kr" data-en="Beomgye Brewery · Anyang">범계주조 · ANYANG</span>
       </span>
     </a>
 
-    <nav class="nav" aria-label="주요 메뉴">
+    <nav class="nav" aria-label="Main menu" data-en-aria-label="Main menu">
       <a href="#about"><span class="en">About</span><span class="kr">양조장</span></a>
       <a href="#brews"><span class="en">Our Brews</span><span class="kr">우리술</span></a>
       <a href="#class"><span class="en">Class</span><span class="kr">클래스</span></a>
@@ -535,15 +551,21 @@
       <a href="#visit"><span class="en">Visit</span><span class="kr">오시는 길</span></a>
     </nav>
 
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="ko" class="is-on" aria-pressed="true">KR</button>
+      <span class="sep" aria-hidden="true">/</span>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+
     <a class="header-cta" href="https://m.booking.naver.com/booking/13/bizes/1605709/items/7474161?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener">Reserve</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
   </div>
 </header>
 
-<div class="menu" id="menu" aria-label="메뉴">
+<div class="menu" id="menu" aria-label="Menu" data-en-aria-label="Menu">
   <div class="menu-top">
     <span class="mark"><img src="img/logo-tiger.png" alt="" width="25" height="27"></span>
-    <button class="menu-close" type="button" aria-label="메뉴 닫기">✕</button>
+    <button class="menu-close" type="button" aria-label="Close menu" data-en-aria-label="Close menu">✕</button>
   </div>
   <ul>
     <li><a href="#about"><span>About</span><b>양조장</b></a></li>
@@ -552,9 +574,14 @@
     <li><a href="#gift"><span>Gift</span><b>단체·답례품</b></a></li>
     <li><a href="#visit"><span>Visit</span><b>오시는 길</b></a></li>
   </ul>
+  <div class="lang menu-lang" role="group" aria-label="Language / 언어">
+    <button type="button" data-lang="ko" class="is-on" aria-pressed="true">KR</button>
+    <span class="sep" aria-hidden="true">/</span>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
   <div class="menu-foot">
-    <a class="btn btn-cream" href="https://m.booking.naver.com/booking/13/bizes/1605709/items/7474161?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener">방문 예약</a>
-    <a class="btn btn-line" href="tel:050713403857">전화 0507-1340-3857</a>
+    <a class="btn btn-cream" href="https://m.booking.naver.com/booking/13/bizes/1605709/items/7474161?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener" data-en="Book a visit">방문 예약</a>
+    <a class="btn btn-line" href="tel:050713403857" data-en="Call 0507-1340-3857">전화 0507-1340-3857</a>
   </div>
 </div>
 
@@ -568,12 +595,12 @@
 
     <div class="hero-inner">
       <div class="hero-mark">
-        <img class="hero-logo" src="img/logo-hero-original.png" alt="범계주조 BEOMGYE BREWERY — LOCAL KOREAN SOOL" width="1280" height="601" decoding="async" fetchpriority="high">
+        <img class="hero-logo" src="img/logo-hero-original.png" alt="Beomgye Brewery — local Korean sool" width="1280" height="601" decoding="async" fetchpriority="high" data-en-alt="Beomgye Brewery — local Korean sool">
       </div>
 
-      <h1 class="hero-title">안양에서 빚는,<br>조금 낯선 우리술</h1>
-      <p class="hero-sub">쌀과 누룩, 그리고 포도·레몬·딜·생강·솔잎.<br>한 사람이 빚는 작은 양조장의 여섯 가지 술.</p>
-      <p class="hero-hours"><span>평일 11:00–20:00</span><i>·</i><span>토·일 휴무</span><i>·</i><span>예약제</span></p>
+      <h1 class="hero-title" data-en="Brewed in Anyang.<br>A little unfamiliar sool">안양에서 빚는,<br>조금 낯선 우리술</h1>
+      <p class="hero-sub" data-en="Rice, nuruk, and grapes, lemon, dill, ginger, pine.<br>Six sool from a small brewery run by one pair of hands.">쌀과 누룩, 그리고 포도·레몬·딜·생강·솔잎.<br>한 사람이 빚는 작은 양조장의 여섯 가지 술.</p>
+      <p class="hero-hours"><span data-en="Weekdays 11:00–20:00">평일 11:00–20:00</span><i>·</i><span data-en="Closed Sat &amp; Sun">토·일 휴무</span><i>·</i><span data-en="By appointment">예약제</span></p>
     </div>
 
     <div class="quick">
@@ -593,13 +620,13 @@
 
     <div class="rail" aria-label="소셜 링크">
       <span class="rail-label">Follow us</span>
-      <a href="https://www.instagram.com/bb.brew_kr/" target="_blank" rel="noopener" aria-label="인스타그램 @bb.brew_kr">
+      <a href="https://www.instagram.com/bb.brew_kr/" target="_blank" rel="noopener" aria-label="Instagram @bb.brew_kr" data-en-aria-label="Instagram @bb.brew_kr">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
       </a>
-      <a href="https://m.place.naver.com/place/1772612992/home" target="_blank" rel="noopener" aria-label="네이버 플레이스">
+      <a href="https://m.place.naver.com/place/1772612992/home" target="_blank" rel="noopener" aria-label="Naver Place" data-en-aria-label="Naver Place">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.2A6.5 6.5 0 0 1 12 4.3a6.5 6.5 0 0 1 6.5 6.5C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.1"/></svg>
       </a>
-      <a href="tel:050713403857" aria-label="전화 0507-1340-3857">
+      <a href="tel:050713403857" aria-label="Call 0507-1340-3857" data-en-aria-label="Call 0507-1340-3857">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6.5 3.5 9 3l1.8 4.2-2 1.4a12 12 0 0 0 6.6 6.6l1.4-2L21 15l-.5 2.5c-.2 1.1-1.2 1.9-2.3 1.8C11.2 18.6 5.4 12.8 4.7 5.8c-.1-1.1.7-2.1 1.8-2.3z"/></svg>
       </a>
     </div>
@@ -610,17 +637,17 @@
   <!-- 수상 티커 -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>2025 대한민국 주류대상 탁주부문 대상 · 세이레 탁주</span><i>✦</i>
-      <span>2026 대한민국 주류대상 탁주부문 대상 · 딜리몬 탁주</span><i>✦</i>
-      <span>2026 우리술어워즈 부재료부문 우수상 · 안양연화</span><i>✦</i>
-      <span>안양에서 유일한 막걸리 양조장</span><i>✦</i>
-      <span>2025 대한민국 주류대상 탁주부문 대상 · 세이레 탁주</span><i>✦</i>
-      <span>2026 대한민국 주류대상 탁주부문 대상 · 딜리몬 탁주</span><i>✦</i>
-      <span>2026 우리술어워즈 부재료부문 우수상 · 안양연화</span><i>✦</i>
-      <span>안양에서 유일한 막걸리 양조장</span><i>✦</i>
+      <span data-en="2025 Korea Liquor Awards · Grand Prize, Takju · Seire Takju">2025 대한민국 주류대상 탁주부문 대상 · 세이레 탁주</span><i>✦</i>
+      <span data-en="2026 Korea Liquor Awards · Grand Prize, Takju · Dillimon Takju">2026 대한민국 주류대상 탁주부문 대상 · 딜리몬 탁주</span><i>✦</i>
+      <span data-en="2026 Our Sool Awards · Excellence Prize, Adjuncts · Anyang Yeonhwa">2026 우리술어워즈 부재료부문 우수상 · 안양연화</span><i>✦</i>
+      <span data-en="Anyang&rsquo;s only makgeolli brewery">안양에서 유일한 막걸리 양조장</span><i>✦</i>
+      <span data-en="2025 Korea Liquor Awards · Grand Prize, Takju · Seire Takju">2025 대한민국 주류대상 탁주부문 대상 · 세이레 탁주</span><i>✦</i>
+      <span data-en="2026 Korea Liquor Awards · Grand Prize, Takju · Dillimon Takju">2026 대한민국 주류대상 탁주부문 대상 · 딜리몬 탁주</span><i>✦</i>
+      <span data-en="2026 Our Sool Awards · Excellence Prize, Adjuncts · Anyang Yeonhwa">2026 우리술어워즈 부재료부문 우수상 · 안양연화</span><i>✦</i>
+      <span data-en="Anyang&rsquo;s only makgeolli brewery">안양에서 유일한 막걸리 양조장</span><i>✦</i>
     </div>
   </div>
-  <p class="sr-only">수상 이력: 2025 대한민국 주류대상 탁주부문 대상 세이레 탁주, 2026 대한민국 주류대상 탁주부문 대상 딜리몬 탁주, 2026 우리술어워즈 부재료부문 우수상 안양연화. 안양에서 유일한 막걸리 양조장입니다.</p>
+  <p class="sr-only" data-en="Awards: Grand Prize in the Takju category at the 2025 Korea Liquor Awards (Seire Takju) and at the 2026 Korea Liquor Awards (Dillimon Takju), and an Excellence Prize in the Adjuncts category at the 2026 Our Sool Awards (Anyang Yeonhwa). Anyang&rsquo;s only makgeolli brewery.">수상 이력: 2025 대한민국 주류대상 탁주부문 대상 세이레 탁주, 2026 대한민국 주류대상 탁주부문 대상 딜리몬 탁주, 2026 우리술어워즈 부재료부문 우수상 안양연화. 안양에서 유일한 막걸리 양조장입니다.</p>
 
   <!-- WHAT'S NEW -->
   <section class="sec" id="news">
@@ -628,7 +655,7 @@
       <div class="news-head reveal">
         <div>
           <p class="eyebrow">News</p>
-          <h2 class="sec-title"><span class="en">What&rsquo;s New</span><span class="kr">새로운 소식</span></h2>
+          <h2 class="sec-title"><span class="en">What&rsquo;s New</span><span class="kr" data-en="News &amp; events">새로운 소식</span></h2>
         </div>
         <a class="news-ig" href="https://www.instagram.com/bb.brew_kr/" target="_blank" rel="noopener">Instagram @bb.brew_kr ↗</a>
       </div>
@@ -637,24 +664,24 @@
         <a href="#brews">
           <span class="tag">Award</span>
           <span class="news-body">
-            <span class="t">탁주부문 대상, 2년 연속</span>
-            <span class="d">2025년 세이레 탁주에 이어 2026년에는 딜리몬 탁주가 대한민국 주류대상 탁주부문 대상을 받았습니다.</span>
+            <span class="t" data-en="Grand Prize, two years running">탁주부문 대상, 2년 연속</span>
+            <span class="d" data-en="After Seire Takju in 2025, Dillimon Takju took the Grand Prize in the Takju category at the 2026 Korea Liquor Awards.">2025년 세이레 탁주에 이어 2026년에는 딜리몬 탁주가 대한민국 주류대상 탁주부문 대상을 받았습니다.</span>
           </span>
           <svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
         <a href="#gift">
           <span class="tag">Notice</span>
           <span class="news-body">
-            <span class="t">단체·답례품 맞춤 선물 패키지</span>
-            <span class="d">유리병 제품 선물 패키지와 행사 맞춤 커스텀 스티커. 최소 주문 30병부터 상담합니다.</span>
+            <span class="t" data-en="Custom gift packages for groups">단체·답례품 맞춤 선물 패키지</span>
+            <span class="d" data-en="Bottles boxed as gifts, with stickers made for your event. Orders from 30 bottles.">유리병 제품 선물 패키지와 행사 맞춤 커스텀 스티커. 최소 주문 30병부터 상담합니다.</span>
           </span>
           <svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
         <a href="https://www.instagram.com/bb.brew_kr/" target="_blank" rel="noopener">
           <span class="tag">Event</span>
           <span class="news-body">
-            <span class="t">부산국제주류박람회 참가</span>
-            <span class="d">2026. 12. 11 – 12. 13 · 부산. 부스에서 그날 열린 술을 한 잔씩 따라 드립니다.</span>
+            <span class="t" data-en="Busan International Liquor Expo">부산국제주류박람회 참가</span>
+            <span class="d" data-en="11&ndash;13 Dec 2026 · Busan. A pour of whatever is open that day at our booth.">2026. 12. 11 – 12. 13 · 부산. 부스에서 그날 열린 술을 한 잔씩 따라 드립니다.</span>
           </span>
           <svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
@@ -666,16 +693,16 @@
   <section class="sec dark" id="about">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">About · 양조장</p>
-        <h2 class="sec-title"><span class="en">Beomgye Brewery<br>Lives Here</span><span class="kr">안양, 이곳에서 빚습니다</span></h2>
+        <p class="eyebrow" data-en="About · Brewery">About · 양조장</p>
+        <h2 class="sec-title"><span class="en">Beomgye Brewery<br>Lives Here</span><span class="kr" data-en="Here, in Anyang, we brew">안양, 이곳에서 빚습니다</span></h2>
       </div>
 
       <div class="about-grid">
         <div class="about-text reveal">
-          <p><b>안양에는 포도밭이 있었다.</b> 지금은 아파트와 상가가 들어섰지만, 옛 안양의 특산물은 포도였습니다. 그 기억을 술로 되살린 것이 포도 약주 <b>안양연화</b>입니다. 가문에 내려오던 빚는 법을 표준화한 공정으로, 쌀술의 담백함 위에 포도의 향을 얹었습니다.</p>
-          <p>범계주조는 경기 안양의 지하 작업장에서 한 사람이 빚는 작은 양조장입니다. 발효조도, 누룩 틀도, 병입도 직접 합니다. 익숙한 막걸리의 자리에는 <b>범계탁주</b>를, 실험의 자리에는 <b>딜리몬</b>과 <b>세이레</b>를 두었습니다. 전통주가 꼭 고루하고 진부할 필요는 없다고 믿기 때문에, 레몬과 딜 같은 서양의 부재료도 서슴지 않고 술에 넣습니다.</p>
-          <p>이름도 그렇게 붙였습니다. <b>세이레</b>는 일곱 날이 세 번 모인 스물하루 — 21일을 발효하고 부재료를 더 숙성해 빚는 탁주입니다.</p>
-          <blockquote class="quote">
+          <p data-en="<b>Anyang once had vineyards.</b> Apartments and shops stand there now, but grapes were the old specialty of this town. We brought that memory back as a grape yakju, <b>Anyang Yeonhwa</b> &mdash; a family method made into a standard process, with the aroma of grapes laid over the clean body of a rice sool."><b>안양에는 포도밭이 있었다.</b> 지금은 아파트와 상가가 들어섰지만, 옛 안양의 특산물은 포도였습니다. 그 기억을 술로 되살린 것이 포도 약주 <b>안양연화</b>입니다. 가문에 내려오던 빚는 법을 표준화한 공정으로, 쌀술의 담백함 위에 포도의 향을 얹었습니다.</p>
+          <p data-en="Beomgye Brewery is a small brewery in a basement in Anyang, Gyeonggi-do, where one person does the brewing. The tanks, the nuruk frames, the bottling &mdash; all done by hand. Where the familiar makgeolli would sit, we put <b>BG Takju</b>; where the experiment goes, <b>Dillimon</b> and <b>Seire</b>. We believe traditional sool need not be staid, so we do not hesitate to put Western adjuncts such as lemon and dill into the brew.">범계주조는 경기 안양의 지하 작업장에서 한 사람이 빚는 작은 양조장입니다. 발효조도, 누룩 틀도, 병입도 직접 합니다. 익숙한 막걸리의 자리에는 <b>범계탁주</b>를, 실험의 자리에는 <b>딜리몬</b>과 <b>세이레</b>를 두었습니다. 전통주가 꼭 고루하고 진부할 필요는 없다고 믿기 때문에, 레몬과 딜 같은 서양의 부재료도 서슴지 않고 술에 넣습니다.</p>
+          <p data-en="The names follow the same idea. <b>Seire</b> is three times seven days &mdash; twenty-one days of fermentation, then time for the adjuncts to settle into a takju.">이름도 그렇게 붙였습니다. <b>세이레</b>는 일곱 날이 세 번 모인 스물하루 — 21일을 발효하고 부재료를 더 숙성해 빚는 탁주입니다.</p>
+          <blockquote class="quote" data-en="&ldquo;Traditional sool can be modern, and quietly striking.&rdquo;<cite>One line we brew by</cite>">
             “전통주도 충분히 현대적이고 감각적일 수 있다.”
             <cite>범계주조가 지향하는 한 줄</cite>
           </blockquote>
@@ -686,7 +713,7 @@
             <div class="ph">
               <img src="img/takju5-about.webp" width="480" height="851" alt="들풀 위 피크닉 상에 놓인 범계탁주 5 병과 청포도, 그리고 피크닉 바구니" loading="lazy">
             </div>
-            <figcaption>범계탁주 5 — 요거트를 닮은 새콤함, 가볍게 시작하는 데일리 탁주. 5% ABV</figcaption>
+            <figcaption data-en="BG Takju 5 &mdash; yogurt-like tartness, an easy daily takju to start with. 5% ABV">범계탁주 5 — 요거트를 닮은 새콤함, 가볍게 시작하는 데일리 탁주. 5% ABV</figcaption>
           </figure>
         </div>
       </div>
@@ -694,9 +721,9 @@
       <!-- 이곳에서 빚습니다 · 양조장 갤러리 -->
       <div class="about-gallery">
         <div class="gallery-head reveal">
-          <p class="eyebrow">The Room · 양조장</p>
-          <p class="lead">이곳에서 빚습니다 —<br>지하 1층, 파란 기둥 37번 앞 <em>이 방</em>에서.</p>
-          <p class="gallery-sub">쌀을 씻고 누룩을 띄워 담금조에 술을 앉힙니다. 세이레는 스물하루를 기다리고, 발효조도 병입도 이 한 방에서 끝납니다.</p>
+          <p class="eyebrow" data-en="The Room · Brewery">The Room · 양조장</p>
+          <p class="lead" data-en="Brewed here &mdash;<br>in <em>this room</em>, B1, in front of blue pillar 37.">이곳에서 빚습니다 —<br>지하 1층, 파란 기둥 37번 앞 <em>이 방</em>에서.</p>
+          <p class="gallery-sub" data-en="We wash the rice, raise the nuruk, and set the brew in the tanks. Seire waits twenty-one days; the tanks and the bottling all end in this one room.">쌀을 씻고 누룩을 띄워 담금조에 술을 앉힙니다. 세이레는 스물하루를 기다리고, 발효조도 병입도 이 한 방에서 끝납니다.</p>
         </div>
 
         <div class="gallery-grid reveal">
@@ -704,19 +731,19 @@
             <div class="ph">
               <img src="img/story-hall.jpg" width="1600" height="1067" alt="스테인리스 담금조가 한 줄로 늘어선 범계주조 양조장 내부 전경" loading="lazy">
             </div>
-            <figcaption>담금조가 한 줄로 늘어선 양조장. 빚는 일이 이 방에서 시작되고 끝납니다.</figcaption>
+            <figcaption data-en="Brewing tanks in a row. The work begins and ends in this room.">담금조가 한 줄로 늘어선 양조장. 빚는 일이 이 방에서 시작되고 끝납니다.</figcaption>
           </figure>
           <figure>
             <div class="ph">
               <img src="img/story-tank03.jpg" width="1100" height="733" alt="탁주 담금조 제03호 95L 표찰이 붙은 스테인리스 통 클로즈업" loading="lazy">
             </div>
-            <figcaption>탁주 담금조 제03호 · 95L. 통마다 이름표를 붙여 둡니다.</figcaption>
+            <figcaption data-en="Takju tank No. 03 · 95 L. Every tank gets its own label.">탁주 담금조 제03호 · 95L. 통마다 이름표를 붙여 둡니다.</figcaption>
           </figure>
           <figure>
             <div class="ph">
               <img src="img/story-ladle.jpg" width="1100" height="734" alt="담금조 뚜껑을 열고 국자로 막걸리를 떠 보는 박성훈 대표" loading="lazy">
             </div>
-            <figcaption>뚜껑을 열어 국자로 떠 보는 것이 그날의 발효를 확인하는 일.</figcaption>
+            <figcaption data-en="Opening a lid and drawing a ladleful &mdash; how we check the day&rsquo;s fermentation.">뚜껑을 열어 국자로 떠 보는 것이 그날의 발효를 확인하는 일.</figcaption>
           </figure>
         </div>
       </div>
@@ -727,10 +754,10 @@
   <div class="facts">
     <div class="wrap">
       <ul>
-        <li><span class="n">01</span><b>2025 대한민국 주류대상</b><span>탁주부문 대상 · 세이레</span></li>
-        <li><span class="n">02</span><b>2026 대한민국 주류대상</b><span>탁주부문 대상 · 딜리몬</span></li>
-        <li><span class="n">03</span><b>2026 우리술어워즈</b><span>부재료부문 우수상 · 안양연화</span></li>
-        <li><span class="n">04</span><b>안양에서 유일한</b><span>막걸리 양조장</span></li>
+        <li><span class="n">01</span><b data-en="2025 Korea Liquor Awards">2025 대한민국 주류대상</b><span data-en="Grand Prize, Takju · Seire">탁주부문 대상 · 세이레</span></li>
+        <li><span class="n">02</span><b data-en="2026 Korea Liquor Awards">2026 대한민국 주류대상</b><span data-en="Grand Prize, Takju · Dillimon">탁주부문 대상 · 딜리몬</span></li>
+        <li><span class="n">03</span><b data-en="2026 Our Sool Awards">2026 우리술어워즈</b><span data-en="Excellence, Adjuncts · Anyang Yeonhwa">부재료부문 우수상 · 안양연화</span></li>
+        <li><span class="n">04</span><b data-en="Anyang&rsquo;s only">안양에서 유일한</b><span data-en="makgeolli brewery">막걸리 양조장</span></li>
       </ul>
     </div>
   </div>
@@ -739,9 +766,9 @@
   <section class="sec brews-sec" id="brews">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">Our Brews · 우리술</p>
-        <h2 class="sec-title"><span class="en">Our Brews</span><span class="kr">여섯 가지 술</span></h2>
-        <p class="sec-sub">도수도, 빚는 방식도, 어울리는 안주도 다릅니다. 라벨의 도수와 용량은 제품 기준입니다.</p>
+        <p class="eyebrow" data-en="Our Brews · Sool">Our Brews · 우리술</p>
+        <h2 class="sec-title"><span class="en">Our Brews</span><span class="kr" data-en="Six sool">여섯 가지 술</span></h2>
+        <p class="sec-sub" data-en="Different strengths, different methods, different tables. ABV and volume follow the label.">도수도, 빚는 방식도, 어울리는 안주도 다릅니다. 라벨의 도수와 용량은 제품 기준입니다.</p>
       </div>
 
       <div class="brews">
@@ -751,10 +778,10 @@
           </figure>
           <div class="brew-body">
             <p class="brew-idx">01 / Takju</p>
-            <h3>범계탁주 5 <em>BG Takju 5</em></h3>
+            <h3 data-en="BG Takju 5">범계탁주 5 <em>BG Takju 5</em></h3>
             <p class="brew-spec">5% ABV</p>
-            <p class="brew-mat">가볍게 시작하는 한 잔</p>
-            <p class="brew-desc">요거트를 닮은 새콤함과 가벼운 탄산. 술을 즐기지 않던 사람도 한 잔으로 시작할 수 있는 저도수 탁주입니다.</p>
+            <p class="brew-mat" data-en="An easy first glass">가볍게 시작하는 한 잔</p>
+            <p class="brew-desc" data-en="Tart like yogurt, lightly sparkling &mdash; a low-alcohol takju that even someone who does not usually drink can start with one glass.">요거트를 닮은 새콤함과 가벼운 탄산. 술을 즐기지 않던 사람도 한 잔으로 시작할 수 있는 저도수 탁주입니다.</p>
           </div>
         </article>
 
@@ -764,52 +791,52 @@
           </figure>
           <div class="brew-body">
             <p class="brew-idx">02 / Takju</p>
-            <h3>범계탁주 8 <em>BG Takju 8</em></h3>
+            <h3 data-en="BG Takju 8">범계탁주 8 <em>BG Takju 8</em></h3>
             <p class="brew-spec">8% ABV · 750ml</p>
-            <p class="brew-mat">매일의 식탁에</p>
-            <p class="brew-desc">익숙한 막걸리의 자리. 진하고 든든하게, 매일의 식탁에 놓이는 데일리 탁주입니다. 소비기한 30일.</p>
+            <p class="brew-mat" data-en="For the everyday table">매일의 식탁에</p>
+            <p class="brew-desc" data-en="The place of the makgeolli you know: rich and filling, a daily takju for the everyday table. Best within 30 days.">익숙한 막걸리의 자리. 진하고 든든하게, 매일의 식탁에 놓이는 데일리 탁주입니다. 소비기한 30일.</p>
           </div>
         </article>
 
         <article class="brew reveal">
           <figure class="brew-fig">
-            <div class="brew-badges"><span>2026 대한민국 주류대상 탁주부문 대상</span></div>
+            <div class="brew-badges"><span data-en="2026 Korea Liquor Awards &middot; Grand Prize, Takju">2026 대한민국 주류대상 탁주부문 대상</span></div>
             <img src="img/p-dillymon.jpg" width="900" height="1125" alt="스튜디오 조명 아래에 세워 둔 딜리몬 탁주 병" loading="lazy">
           </figure>
           <div class="brew-body">
             <p class="brew-idx">03 / Takju</p>
-            <h3>딜리몬 탁주 <em>Dillymon</em></h3>
+            <h3 data-en="Dillimon Takju">딜리몬 탁주 <em>Dillymon</em></h3>
             <p class="brew-spec">11% ABV · 500ml</p>
-            <p class="brew-mat">w/ 딜 · 레몬</p>
-            <p class="brew-desc">서양 허브 딜과 레몬을 찹쌀술에 얹었습니다. 향긋하고 선명한 산미, 뒤따르는 둥근 단맛. 해산물 요리와 잘 어울립니다.</p>
+            <p class="brew-mat" data-en="w/ dill · lemon">w/ 딜 · 레몬</p>
+            <p class="brew-desc" data-en="Western dill and lemon over a glutinous-rice brew. Fragrant, bright acidity, then a round sweetness. It sits well with seafood.">서양 허브 딜과 레몬을 찹쌀술에 얹었습니다. 향긋하고 선명한 산미, 뒤따르는 둥근 단맛. 해산물 요리와 잘 어울립니다.</p>
           </div>
         </article>
 
         <article class="brew reveal">
           <figure class="brew-fig">
-            <div class="brew-badges"><span>2025 대한민국 주류대상 탁주부문 대상</span></div>
+            <div class="brew-badges"><span data-en="2025 Korea Liquor Awards &middot; Grand Prize, Takju">2025 대한민국 주류대상 탁주부문 대상</span></div>
             <img src="img/p-seire.jpg" width="900" height="1125" alt="세이레 탁주 병" loading="lazy">
           </figure>
           <div class="brew-body">
             <p class="brew-idx">04 / Takju</p>
-            <h3>세이레 탁주 <em>Seire</em></h3>
+            <h3 data-en="Seire Takju">세이레 탁주 <em>Seire</em></h3>
             <p class="brew-spec">11% ABV · 500ml</p>
-            <p class="brew-mat">w/ 솔잎 · 생강</p>
-            <p class="brew-desc">일곱 날이 세 번 모여 스물하루. 21일을 발효하고 부재료를 더 숙성한 찹쌀 탁주. 솔잎과 생강의 향이 은은하게 올라오고, 찹쌀의 단맛이 묵직하게 남습니다.</p>
+            <p class="brew-mat" data-en="w/ pine needle · ginger">w/ 솔잎 · 생강</p>
+            <p class="brew-desc" data-en="Three times seven days make twenty-one. A glutinous-rice takju fermented for 21 days, with the adjuncts left to settle. Pine and ginger rise gently; the sweet weight of glutinous rice stays.">일곱 날이 세 번 모여 스물하루. 21일을 발효하고 부재료를 더 숙성한 찹쌀 탁주. 솔잎과 생강의 향이 은은하게 올라오고, 찹쌀의 단맛이 묵직하게 남습니다.</p>
           </div>
         </article>
 
         <article class="brew reveal">
           <figure class="brew-fig">
-            <div class="brew-badges"><span>2026 우리술어워즈 부재료부문 우수상</span></div>
+            <div class="brew-badges"><span data-en="2026 Our Sool Awards &middot; Excellence, Adjuncts">2026 우리술어워즈 부재료부문 우수상</span></div>
             <img src="img/p-yeonhwa.jpg" width="900" height="1125" alt="안양연화 약주 병" loading="lazy">
           </figure>
           <div class="brew-body">
             <p class="brew-idx">05 / Yakju</p>
-            <h3>안양연화 <em>Anyang Yeonhwa</em></h3>
+            <h3 data-en="Anyang Yeonhwa">안양연화 <em>Anyang Yeonhwa</em></h3>
             <p class="brew-spec">12% ABV · 500ml</p>
-            <p class="brew-mat">w/ 안양 포도</p>
-            <p class="brew-desc">안양의 옛 특산물인 포도로 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관, 소비기한 180일.</p>
+            <p class="brew-mat" data-en="w/ Anyang grapes">w/ 안양 포도</p>
+            <p class="brew-desc" data-en="A grape yakju brewed from the old specialty of Anyang. A first sip as fresh as white wine, then the savory depth of rice sool. Keep chilled; best within 180 days.">안양의 옛 특산물인 포도로 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관, 소비기한 180일.</p>
           </div>
         </article>
 
@@ -819,15 +846,15 @@
           </figure>
           <div class="brew-body">
             <p class="brew-idx">06 / Yakju</p>
-            <h3>대호 과하주 <em>Daeho Gwahaju</em></h3>
+            <h3 data-en="Daeho Gwahaju">대호 과하주 <em>Daeho Gwahaju</em></h3>
             <p class="brew-spec">15% ABV · 500ml</p>
-            <p class="brew-mat">w/ 증류식 소주</p>
-            <p class="brew-desc">‘여름을 견디는 술’이라는 옛 이름 그대로. 직접 내린 증류식 소주를 더해 당도는 낮추고 풍미는 깊게. 나물처럼 슴슴한 안주에.</p>
+            <p class="brew-mat" data-en="w/ distilled soju">w/ 증류식 소주</p>
+            <p class="brew-desc" data-en="True to its old name &mdash; the drink that outlasts summer. We add our own distilled soju for less sweetness and deeper flavor. Serve with mild, herbal dishes.">‘여름을 견디는 술’이라는 옛 이름 그대로. 직접 내린 증류식 소주를 더해 당도는 낮추고 풍미는 깊게. 나물처럼 슴슴한 안주에.</p>
           </div>
         </article>
       </div>
 
-      <p class="brews-note">
+      <p class="brews-note" data-en="What is on the shelf depends on how the brewing goes. For what is available and its price, visit us or call (<a href=&quot;tel:050713403857&quot;>0507-1340-3857</a>).">
         제품 구성과 판매 여부는 빚는 사정에 따라 달라질 수 있습니다. 구매 가능한 술과 가격은 방문 또는 전화(<a href="tel:050713403857">0507-1340-3857</a>)로 확인해 주세요.
       </p>
     </div>
@@ -837,39 +864,39 @@
   <section class="sec dark" id="class">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">Class · 양조장 견학</p>
-        <h2 class="sec-title"><span class="en">Brew With Us</span><span class="kr">양조장 견학 &amp; 원데이클래스</span></h2>
+        <p class="eyebrow" data-en="Class · Brewery tour">Class · 양조장 견학</p>
+        <h2 class="sec-title"><span class="en">Brew With Us</span><span class="kr" data-en="Brewery tour &amp; one-day class">양조장 견학 &amp; 원데이클래스</span></h2>
       </div>
 
       <div class="class-grid">
         <div class="class-text class-head reveal">
-          <p>범계주조는 지하 1층, 파란 기둥 37번 앞에 있습니다. 예약하고 오면 양조장을 한 바퀴 둘러보고 그날 준비된 술을 시음할 수 있습니다. 발효조와 누룩 틀, 병입하는 자리까지 — 작은 양조장의 전부를 보여 드립니다.</p>
+          <p data-en="Beomgye Brewery is on B1, in front of blue pillar 37. Book ahead and we walk you around the brewery and pour whatever is ready that day &mdash; the tanks, the nuruk frames, the bottling bench: the whole of a small brewery.">범계주조는 지하 1층, 파란 기둥 37번 앞에 있습니다. 예약하고 오면 양조장을 한 바퀴 둘러보고 그날 준비된 술을 시음할 수 있습니다. 발효조와 누룩 틀, 병입하는 자리까지 — 작은 양조장의 전부를 보여 드립니다.</p>
         </div>
 
         <figure class="class-fig reveal">
           <div class="ph">
             <img src="img/class-lecture.jpg" width="1200" height="1600" alt="원데이클래스에서 ‘술이 만들어 지는 과정’을 주제로 강의하는 박성훈 대표와 수강생들" loading="lazy">
           </div>
-          <figcaption>원데이클래스 — 전분이 당분으로, 당분이 알코올로. 발효가 술이 되는 과정부터.</figcaption>
+          <figcaption data-en="One-day class &mdash; starch to sugar, sugar to alcohol. Start from how fermentation becomes sool.">원데이클래스 — 전분이 당분으로, 당분이 알코올로. 발효가 술이 되는 과정부터.</figcaption>
         </figure>
 
         <div class="class-text class-body reveal">
           <ol class="steps">
-            <li><span class="n">01</span><div><b>예약</b><span>네이버 예약으로 방문 시간을 고르면 됩니다. 토·일은 쉽니다.</span></div></li>
-            <li><span class="n">02</span><div><b>양조장 견학</b><span>발효조와 숙성 중인 술, 누룩을 띄우는 도구를 직접 봅니다.</span></div></li>
-            <li><span class="n">03</span><div><b>시음</b><span>그날 준비된 술을 한 잔씩. 어떤 안주가 어울리는지도 함께 이야기합니다.</span></div></li>
+            <li><span class="n">01</span><div data-en="<b>Book</b><span>Pick a time on Naver Booking. We are closed Saturdays and Sundays.</span>"><b>예약</b><span>네이버 예약으로 방문 시간을 고르면 됩니다. 토·일은 쉽니다.</span></div></li>
+            <li><span class="n">02</span><div data-en="<b>Tour</b><span>See the tanks, the sool in maturation, and the tools for raising nuruk.</span>"><b>양조장 견학</b><span>발효조와 숙성 중인 술, 누룩을 띄우는 도구를 직접 봅니다.</span></div></li>
+            <li><span class="n">03</span><div data-en="<b>Tasting</b><span>A glass of each sool ready that day, and what to eat with it.</span>"><b>시음</b><span>그날 준비된 술을 한 잔씩. 어떤 안주가 어울리는지도 함께 이야기합니다.</span></div></li>
           </ol>
 
           <div class="class-card">
-            <h3>스파클링 막걸리 원데이클래스</h3>
-            <p>한국 술의 역사와 누룩·재료 이야기로 시작해, 고두밥을 짓고 재료를 섞어 자기 발효조에 담아 가는 수업입니다. 익힌 술은 집에서 기다리면 됩니다. 일정·인원·비용은 전화·이메일(sales@bgbrew.co)·인스타그램 DM으로 문의해 주세요.</p>
-            <p class="who"><b>박성훈</b> (범계주조 대표 양조사 · 우리술관리사 3급 · KISA 전통주 소믈리에)</p>
+            <h3 data-en="Sparkling Makgeolli One-Day Class">스파클링 막걸리 원데이클래스</h3>
+            <p data-en="We start with the history of Korean sool, nuruk and ingredients, then steam rice, mix in the adjuncts, and set your own batch in a fermentation jar to take home. The sool finishes waiting at your place. For dates, group size and price, ask by phone, email (sales@bgbrew.co) or Instagram DM.">한국 술의 역사와 누룩·재료 이야기로 시작해, 고두밥을 짓고 재료를 섞어 자기 발효조에 담아 가는 수업입니다. 익힌 술은 집에서 기다리면 됩니다. 일정·인원·비용은 전화·이메일(sales@bgbrew.co)·인스타그램 DM으로 문의해 주세요.</p>
+            <p class="who" data-en="<b>Sunghoon Park</b> (Head brewer, Beomgye Brewery · Korean Sool Manager Grade 3 · KISA traditional sool sommelier)"><b>박성훈</b> (범계주조 대표 양조사 · 우리술관리사 3급 · KISA 전통주 소믈리에)</p>
           </div>
 
           <div class="class-actions">
-            <a class="btn btn-cream" href="https://m.booking.naver.com/booking/13/bizes/1605709/items/7474161?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener">네이버 예약</a>
-            <a class="btn btn-line" href="tel:050713403857">전화 0507-1340-3857</a>
-            <a class="btn btn-line" href="mailto:sales@bgbrew.co">이메일 sales@bgbrew.co</a>
+            <a class="btn btn-cream" href="https://m.booking.naver.com/booking/13/bizes/1605709/items/7474161?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener" data-en="Naver Booking">네이버 예약</a>
+            <a class="btn btn-line" href="tel:050713403857" data-en="Call 0507-1340-3857">전화 0507-1340-3857</a>
+            <a class="btn btn-line" href="mailto:sales@bgbrew.co" data-en="Email sales@bgbrew.co">이메일 sales@bgbrew.co</a>
           </div>
         </div>
       </div>
@@ -880,43 +907,43 @@
   <section class="sec gift" id="gift">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">Gift &amp; Wholesale · 단체</p>
-        <h2 class="sec-title"><span class="en">Gift &amp; Wholesale</span><span class="kr">단체 · 답례품</span></h2>
+        <p class="eyebrow" data-en="Gift &amp; Wholesale · Groups">Gift &amp; Wholesale · 단체</p>
+        <h2 class="sec-title"><span class="en">Gift &amp; Wholesale</span><span class="kr" data-en="Groups · Thank-you gifts">단체 · 답례품</span></h2>
       </div>
 
       <div class="gift-grid">
         <div class="gift-copy gift-head reveal">
-          <p class="gift-statement">행사에 맞춘,<br>한 병의 선물</p>
+          <p class="gift-statement" data-en="A bottle to suit<br>the occasion">행사에 맞춘,<br>한 병의 선물</p>
         </div>
 
         <figure class="gift-fig reveal">
           <div class="ph">
             <img src="img/gift-package.jpg" width="1100" height="1204" alt="흰 손잡이 선물 박스에 담긴 세이레 탁주와 2025 대한민국 주류대상 스티커" loading="lazy">
           </div>
-          <figcaption>세이레 탁주와 기본 선물 패키지. 행사 이름을 넣은 스티커로 마무리합니다.</figcaption>
+          <figcaption data-en="Seire takju in the standard gift box, finished with a sticker carrying the event&rsquo;s name.">세이레 탁주와 기본 선물 패키지. 행사 이름을 넣은 스티커로 마무리합니다.</figcaption>
         </figure>
 
         <div class="gift-body reveal">
-          <p>유리병에 담긴 범계주조의 술을 선물 패키지로 담아 드립니다. 행사 이름과 문구를 넣은 커스텀 스티커도 함께 만들 수 있어, 같은 술도 그 자리만의 선물이 됩니다.</p>
+          <p data-en="We box our bottled sool as gifts, with custom stickers carrying your event&rsquo;s name and message &mdash; the same sool becomes a gift for that one occasion.">유리병에 담긴 범계주조의 술을 선물 패키지로 담아 드립니다. 행사 이름과 문구를 넣은 커스텀 스티커도 함께 만들 수 있어, 같은 술도 그 자리만의 선물이 됩니다.</p>
           <ul class="gift-tags">
-            <li>동창회</li>
-            <li>송년회</li>
-            <li>결혼식 답례품</li>
-            <li>기업 선물</li>
+            <li data-en="School reunions">동창회</li>
+            <li data-en="Year-end parties">송년회</li>
+            <li data-en="Wedding favors">결혼식 답례품</li>
+            <li data-en="Corporate gifts">기업 선물</li>
           </ul>
         </div>
 
         <dl class="gift-terms reveal">
-          <div><dt>최소 주문</dt><dd><b>30병</b>부터</dd></div>
-          <div><dt>구성</dt><dd>유리병 제품 + 선물 패키지</dd></div>
-          <div><dt>스티커</dt><dd>행사 맞춤 커스텀 제작</dd></div>
-          <div><dt>상담</dt><dd>이메일 · 인스타그램 DM · 전화</dd></div>
+          <div><dt data-en="Minimum">최소 주문</dt><dd data-en="<b>30 bottles</b> and up"><b>30병</b>부터</dd></div>
+          <div><dt data-en="Contents">구성</dt><dd data-en="Bottled sool + gift package">유리병 제품 + 선물 패키지</dd></div>
+          <div><dt data-en="Stickers">스티커</dt><dd data-en="Custom-made for your event">행사 맞춤 커스텀 제작</dd></div>
+          <div><dt data-en="Enquiries">상담</dt><dd data-en="Email · Instagram DM · phone">이메일 · 인스타그램 DM · 전화</dd></div>
         </dl>
 
         <div class="gift-actions reveal">
-          <a class="btn btn-cream" href="https://www.instagram.com/bb.brew_kr/" target="_blank" rel="noopener">인스타그램 DM</a>
-          <a class="btn btn-line-ink" href="mailto:sales@bgbrew.co">이메일 sales@bgbrew.co</a>
-          <a class="btn btn-line-ink" href="tel:050713403857">전화 0507-1340-3857</a>
+          <a class="btn btn-cream" href="https://www.instagram.com/bb.brew_kr/" target="_blank" rel="noopener" data-en="Instagram DM">인스타그램 DM</a>
+          <a class="btn btn-line-ink" href="mailto:sales@bgbrew.co" data-en="Email sales@bgbrew.co">이메일 sales@bgbrew.co</a>
+          <a class="btn btn-line-ink" href="tel:050713403857" data-en="Call 0507-1340-3857">전화 0507-1340-3857</a>
         </div>
       </div>
     </div>
@@ -926,41 +953,41 @@
   <section class="sec" id="visit">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">Visit · 오시는 길</p>
-        <h2 class="sec-title"><span class="en">Visit</span><span class="kr">안양아이에스BIZ타워센트럴 지하 1층</span></h2>
+        <p class="eyebrow" data-en="Visit · Getting here">Visit · 오시는 길</p>
+        <h2 class="sec-title"><span class="en">Visit</span><span class="kr" data-en="B1, Anyang IS BIZ Tower Central">안양아이에스BIZ타워센트럴 지하 1층</span></h2>
       </div>
 
       <div class="visit-grid reveal">
         <div class="visit-cell">
           <h3>Address</h3>
-          <p><b>경기도 안양시 만안구 덕천로152번길 25</b><br>안양아이에스BIZ타워센트럴 지하 1층 B136호</p>
-          <p><a class="link" href="https://map.naver.com/p/entry/place/1772612992" target="_blank" rel="noopener">네이버 지도로 열기 ↗</a></p>
+          <p data-en="<b>25 Deokcheon-ro 152beon-gil, Manan-gu, Anyang, Gyeonggi-do</b><br>Anyang IS BIZ Tower Central, B1, Unit B136"><b>경기도 안양시 만안구 덕천로152번길 25</b><br>안양아이에스BIZ타워센트럴 지하 1층 B136호</p>
+          <p><a class="link" href="https://map.naver.com/p/entry/place/1772612992" target="_blank" rel="noopener" data-en="Open in Naver Map ↗">네이버 지도로 열기 ↗</a></p>
         </div>
         <div class="visit-cell">
           <h3>Directions</h3>
-          <p>지하 1층으로 내려와 <b>파란 기둥 37번</b>을 찾으세요. 바로 앞이 양조장 입구입니다.</p>
-          <p>4호선 <b>범계역</b>·1호선 <b>안양역</b>에서 차로 약 7분(1.7–2.5km).</p>
+          <p data-en="Take the stairs down to B1 and look for <b>blue pillar 37</b>. The brewery door is right in front of it.">지하 1층으로 내려와 <b>파란 기둥 37번</b>을 찾으세요. 바로 앞이 양조장 입구입니다.</p>
+          <p data-en="About 7 minutes by car (1.7&ndash;2.5 km) from <b>Beomgye Stn.</b> (Line 4) or <b>Anyang Stn.</b> (Line 1).">4호선 <b>범계역</b>·1호선 <b>안양역</b>에서 차로 약 7분(1.7–2.5km).</p>
         </div>
         <div class="visit-cell">
           <h3>Hours</h3>
           <dl class="hours">
-            <dt>평일</dt><dd>11:00 – 20:00</dd>
-            <dt>토·일</dt><dd>정기휴무</dd>
+            <dt data-en="Weekdays">평일</dt><dd>11:00 – 20:00</dd>
+            <dt data-en="Sat &amp; Sun">토·일</dt><dd data-en="Closed">정기휴무</dd>
           </dl>
-          <p class="hours-note">유동적 · 네이버 예약에 따라 변동될 수 있습니다. 방문은 예약제입니다.</p>
+          <p class="hours-note" data-en="Flexible &middot; hours can shift with Naver Booking. Visits are by appointment.">유동적 · 네이버 예약에 따라 변동될 수 있습니다. 방문은 예약제입니다.</p>
         </div>
         <div class="visit-cell">
           <h3>Parking &amp; Pay</h3>
-          <p><b>건물 지하 주차장 무료</b><br>방문 구매 시 주차 등록 (30분 이내)</p>
-          <p>네이버페이 · 제로페이</p>
+          <p data-en="<b>Free parking in the building garage</b><br>Register at purchase (within 30 min)"><b>건물 지하 주차장 무료</b><br>방문 구매 시 주차 등록 (30분 이내)</p>
+          <p data-en="Naver Pay · Zero Pay">네이버페이 · 제로페이</p>
         </div>
       </div>
 
       <div class="cta-row reveal">
-        <a class="btn btn-ink" href="https://m.booking.naver.com/booking/13/bizes/1605709/items/7474161?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener">네이버 예약 열기 ↗</a>
-        <a class="btn btn-line-ink" href="tel:050713403857">전화 0507-1340-3857</a>
-        <a class="btn btn-line-ink" href="https://www.instagram.com/bb.brew_kr/" target="_blank" rel="noopener">인스타그램 @bb.brew_kr</a>
-        <a class="btn btn-line-ink" href="mailto:sales@bgbrew.co">이메일 sales@bgbrew.co</a>
+        <a class="btn btn-ink" href="https://m.booking.naver.com/booking/13/bizes/1605709/items/7474161?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener" data-en="Open Naver Booking ↗">네이버 예약 열기 ↗</a>
+        <a class="btn btn-line-ink" href="tel:050713403857" data-en="Call 0507-1340-3857">전화 0507-1340-3857</a>
+        <a class="btn btn-line-ink" href="https://www.instagram.com/bb.brew_kr/" target="_blank" rel="noopener" data-en="Instagram @bb.brew_kr">인스타그램 @bb.brew_kr</a>
+        <a class="btn btn-line-ink" href="mailto:sales@bgbrew.co" data-en="Email sales@bgbrew.co">이메일 sales@bgbrew.co</a>
       </div>
     </div>
   </section>
@@ -972,7 +999,7 @@
     <div class="foot-top">
       <div class="foot-brand">
         <img src="img/logo-wordmark-light.png" alt="BEOMGYE BREWERY — LOCAL KOREAN SOOL" width="280" height="44">
-        <p class="addr">
+        <p class="addr" data-en="25 Deokcheon-ro 152beon-gil, Manan-gu, Anyang, Gyeonggi-do<br>Anyang IS BIZ Tower Central, B1, Unit B136<br>Owner Sunghoon Park · Business registration 253-09-02847">
           경기도 안양시 만안구 덕천로152번길 25<br>
           안양아이에스BIZ타워센트럴 지하 1층 B136호<br>
           대표 박성훈 · 사업자등록번호 253-09-02847
@@ -981,32 +1008,32 @@
       <div>
         <h4>Contact</h4>
         <ul>
-          <li><a href="tel:050713403857">전화 0507-1340-3857</a></li>
+          <li data-en="<a href=&quot;tel:050713403857&quot;>Call 0507-1340-3857</a>"><a href="tel:050713403857">전화 0507-1340-3857</a></li>
           <li><a href="mailto:sales@bgbrew.co">sales@bgbrew.co</a></li>
-          <li><a href="https://www.instagram.com/bb.brew_kr/" target="_blank" rel="noopener">인스타그램 ↗</a></li>
+          <li data-en="<a href=&quot;https://www.instagram.com/bb.brew_kr/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Instagram ↗</a>"><a href="https://www.instagram.com/bb.brew_kr/" target="_blank" rel="noopener">인스타그램 ↗</a></li>
         </ul>
       </div>
       <div>
         <h4>Visit</h4>
         <ul>
-          <li>평일 11:00–20:00</li>
-          <li>토·일 정기휴무</li>
-          <li>방문 예약제</li>
-          <li><a href="https://m.booking.naver.com/booking/13/bizes/1605709/items/7474161?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener">네이버 예약 ↗</a></li>
+          <li data-en="Weekdays 11:00–20:00">평일 11:00–20:00</li>
+          <li data-en="Closed Sat &amp; Sun">토·일 정기휴무</li>
+          <li data-en="By appointment">방문 예약제</li>
+          <li data-en="<a href=&quot;https://m.booking.naver.com/booking/13/bizes/1605709/items/7474161?theme=place&amp;lang=ko&amp;area=ple&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Naver Booking ↗</a>"><a href="https://m.booking.naver.com/booking/13/bizes/1605709/items/7474161?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener">네이버 예약 ↗</a></li>
         </ul>
       </div>
       <div>
         <h4>Follow</h4>
         <ul>
           <li><a href="https://www.instagram.com/bb.brew_kr/" target="_blank" rel="noopener">Instagram @bb.brew_kr</a></li>
-          <li><a href="https://m.place.naver.com/place/1772612992/home" target="_blank" rel="noopener">네이버 플레이스</a></li>
-          <li><a href="https://map.naver.com/p/entry/place/1772612992" target="_blank" rel="noopener">네이버 지도</a></li>
+          <li data-en="<a href=&quot;https://m.place.naver.com/place/1772612992/home&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Naver Place</a>"><a href="https://m.place.naver.com/place/1772612992/home" target="_blank" rel="noopener">네이버 플레이스</a></li>
+          <li data-en="<a href=&quot;https://map.naver.com/p/entry/place/1772612992&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Naver Map</a>"><a href="https://map.naver.com/p/entry/place/1772612992" target="_blank" rel="noopener">네이버 지도</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <p class="legal">© 2026 범계주조 BEOMGYE BREWERY. 모든 술은 19세 이상만 구매·시음할 수 있습니다.</p>
-      <p class="legal">과음은 건강에 해롭습니다. 임신 중이거나 음주 후에는 운전하지 마세요.</p>
+      <p class="legal" data-en="© 2026 Beomgye Brewery. Sool is sold and tasted only to those aged 19 and over.">© 2026 범계주조 BEOMGYE BREWERY. 모든 술은 19세 이상만 구매·시음할 수 있습니다.</p>
+      <p class="legal" data-en="Drinking to excess harms your health. Do not drive while pregnant or after drinking.">과음은 건강에 해롭습니다. 임신 중이거나 음주 후에는 운전하지 마세요.</p>
     </div>
   </div>
 </footer>
@@ -1040,6 +1067,65 @@
     });
   },{rootMargin:'0px 0px -8% 0px',threshold:.1});
   items.forEach(function(el){io.observe(el)});
+})();
+
+/* ── 한국어 / English 전환 ── */
+(function(){
+  var TITLE={
+    ko:'범계주조 BEOMGYE BREWERY — 안양에서 빚는 우리술',
+    en:'Beomgye Brewery — Korean sool brewed in Anyang'
+  };
+  var root=document.documentElement;
+  var KEY='bgbrew-lang';
+  var nodes=[].slice.call(document.querySelectorAll('[data-en]'));
+  nodes.forEach(function(el){ if(!el.hasAttribute('data-ko')) el.setAttribute('data-ko', el.innerHTML); });
+  var ariaEls=[].slice.call(document.querySelectorAll('[data-en-aria-label]'));
+  ariaEls.forEach(function(el){ if(!el.hasAttribute('data-ko-aria-label')) el.setAttribute('data-ko-aria-label', el.getAttribute('aria-label')||''); });
+  var altEls=[].slice.call(document.querySelectorAll('[data-en-alt]'));
+  altEls.forEach(function(el){ if(!el.hasAttribute('data-ko-alt')) el.setAttribute('data-ko-alt', el.getAttribute('alt')||''); });
+
+  function stored(){
+    var q='';
+    try{ q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase(); }catch(e){}
+    if(q==='en'||q==='ko') return q;
+    try{ var s=localStorage.getItem(KEY); if(s==='en'||s==='ko') return s; }catch(e){}
+    return 'ko';
+  }
+
+  function apply(lang){
+    var en = (lang==='en');
+    root.setAttribute('lang', en?'en':'ko');
+    if(en){ root.classList.add('is-en'); } else { root.classList.remove('is-en'); }
+    nodes.forEach(function(el){
+      var html=el.getAttribute(en?'data-en':'data-ko');
+      if(html!==null && el.innerHTML!==html) el.innerHTML=html;
+    });
+    ariaEls.forEach(function(el){ el.setAttribute('aria-label', el.getAttribute(en?'data-en-aria-label':'data-ko-aria-label')); });
+    altEls.forEach(function(el){ el.setAttribute('alt', el.getAttribute(en?'data-en-alt':'data-ko-alt')); });
+    document.title = en?TITLE.en:TITLE.ko;
+    [].slice.call(document.querySelectorAll('[data-lang]')).forEach(function(b){
+      var on=b.getAttribute('data-lang')===lang;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on?'true':'false');
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    if(!t || !t.closest) return;
+    var b=t.closest('[data-lang]');
+    if(!b) return;
+    var lang=b.getAttribute('data-lang');
+    apply(lang);
+    try{ localStorage.setItem(KEY, lang); }catch(err){}
+    try{
+      var u=new URL(location.href);
+      if(lang==='en'){ u.searchParams.set('lang','en'); } else { u.searchParams.delete('lang'); }
+      history.replaceState(null,'',u);
+    }catch(err){}
+  });
+
+  apply(stored());
 })();
 </script>
 </body>
