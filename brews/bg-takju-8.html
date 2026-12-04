@@ -304,6 +304,60 @@
   .dmore-card .s{font-family:var(--display);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3)}
   .dmore-card:hover{transform:translateY(-3px)}
   @media (prefers-reduced-motion:reduce){.dmore-card{transition:none}.dmore-card:hover{transform:none}}
+
+  /* ══ 스토리 — 인스타그램 @bgbrew.co 게시물에서 정리한 설명 ══ */
+  .dstory-grid{display:grid;gap:clamp(26px,3.6vw,54px)}
+  @media (min-width:900px){
+    .dstory-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(34px,5vw,72px);align-items:start}
+    .dstory-grid.solo{grid-template-columns:minmax(0,1fr)}
+  }
+  .dstory-body{margin-top:clamp(18px,2.4vw,26px);display:grid;gap:16px;max-width:44rem}
+  .dstory-body p{font-size:clamp(.98rem,1.4vw,1.08rem);line-height:1.95;color:var(--ink-2);letter-spacing:-.015em}
+  .dstory-body p:first-child{color:var(--ink);font-weight:500}
+  .dstory-body p:first-child::first-letter{color:var(--sage-deep)}
+  .dcredit{margin-top:22px;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+  .dstory-pics{display:grid;gap:clamp(12px,1.6vw,18px)}
+  .dstory-pics figure{margin:0;display:grid;gap:9px}
+  .dstory-pics img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cream-3)}
+  .dstory-pics figcaption{font-size:11.5px;color:var(--ink-3);line-height:1.62;letter-spacing:.01em}
+  @media (min-width:900px){.dstory-pics{margin-top:clamp(10px,1.4vw,18px)}}
+
+  /* ══ 영상 — 인스타그램 릴스 임베드 + 썸네일 대체 카드 ══ */
+  .dfilm{background:var(--cream-3)}
+  .dfilm-grid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+  @media (min-width:900px){
+    .dfilm-grid{grid-template-columns:minmax(0,1fr) minmax(0,400px);column-gap:clamp(34px,5vw,76px)}
+  }
+  .dfilm .sec-title .en{font-size:clamp(2.2rem,5.2vw,3.7rem)}
+  .dfilm-note{margin-top:18px;max-width:34rem;font-size:clamp(.94rem,1.3vw,1.04rem);line-height:1.88;color:var(--ink-3)}
+  .reel{width:100%;max-width:400px;margin:0 auto;justify-self:center}
+  .reel-frame{
+    position:relative;width:100%;border-radius:8px;overflow:hidden;background:var(--ink);
+    box-shadow:0 34px 64px -46px rgba(17,19,21,.8);
+  }
+  .reel-poster{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:var(--ink-2)}
+  .reel-poster img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+  .reel-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,14,0) 46%,rgba(11,13,14,.8) 100%)}
+  .reel-poster:hover img{transform:scale(1.035)}
+  .reel-play{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;
+    width:62px;height:62px;border-radius:50%;border:1px solid rgba(246,245,240,.68);
+    background:rgba(11,13,14,.42);display:grid;place-items:center;
+    transition:background .2s ease,transform .2s ease;
+  }
+  .reel-play::before{content:"";width:0;height:0;margin-left:4px;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:15px solid var(--cream)}
+  .reel-poster:hover .reel-play{background:rgba(96,152,128,.92);transform:translate(-50%,-50%) scale(1.06)}
+  .reel-link{
+    position:absolute;left:0;right:0;bottom:0;z-index:1;padding:15px 16px;display:flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:600;color:var(--cream);letter-spacing:-.01em;line-height:1.5;
+  }
+  .reel-embed{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+  .reel-embed blockquote{margin:0!important;min-width:0!important;max-width:100%!important}
+  .reel.is-on .reel-poster{display:none}
+  .reel.is-on .reel-frame{background:transparent;box-shadow:none;overflow:visible}
+  .reel.is-on .reel-embed{position:static;opacity:1;pointer-events:auto;overflow:visible}
+  .reel figcaption{margin-top:12px;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);text-align:center}
+  @media (prefers-reduced-motion:reduce){.reel-poster img,.reel-play{transition:none}.reel-poster:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -410,6 +464,52 @@
       </div>
     </div>
   </section>
+
+  <section class="sec dstory" id="story">
+    <div class="wrap">
+      <div class="dstory-grid solo">
+        <div class="reveal">
+          <p class="eyebrow" data-en="Story">Story · 이야기</p>
+          <h2 class="sec-title"><span class="en">Behind the Bottle</span><span class="kr" data-en="How it is made, and why">한 병이 되기까지</span></h2>
+          <div class="dstory-body">
+            <p data-en="Dry rather than sweet. No sweetener goes in: a faint fruit note up front, then a clean swallow, and a body light enough to keep on the table through a whole meal.">달지 않고 드라이한 막걸리입니다. 감미료를 넣지 않아 은은한 과실향 뒤로 깔끔한 목넘김이 남고, 걸쭉하지 않아 식사 내내 곁에 두기 좋습니다.</p>
+            <p data-en="It holds the place of the makgeolli you already know: rich, filling, the everyday takju at the everyday table.">익숙한 막걸리의 자리를 지키는 데일리 탁주. 진하고 든든하게, 매일의 식탁에 놓이는 한 병입니다.</p>
+            <p data-en="We are shaping the next version now. Until it returns, the dry character of BG Takju 8 lives on in our Instagram films.">지금은 다음 빚을 준비하며 새 모습을 다듬고 있습니다. 다시 인사드리기 전까지, 범계탁주 8의 드라이한 매력은 인스타그램 영상에서 먼저 만나보세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dfilm" id="film">
+    <div class="wrap">
+      <div class="dfilm-grid">
+        <div class="reveal">
+          <p class="eyebrow" data-en="Film">Film · 영상</p>
+          <h2 class="sec-title"><span class="en">On Camera</span><span class="kr" data-en="The bottle in motion">영상으로 보는 한 병</span></h2>
+          <p class="dfilm-note" data-en="Among crates stacked to the ceiling, a seventeen-second case for a dry makgeolli.">창고 가득 쌓인 막걸리 사이에서. 드라이한 막걸리를 강조한 십칠 초의 영상입니다.</p>
+          <div class="dcta">
+            <a class="btn btn-ink" href="https://www.instagram.com/reel/DFHk7Cnz4T_/" target="_blank" rel="noopener" data-en="Watch on Instagram &nearr;">인스타그램에서 보기 &nearr;</a>
+            <a class="btn btn-line-ink" href="https://www.instagram.com/bgbrew.co/" target="_blank" rel="noopener" data-en="More films @bgbrew.co">영상 더 보기 @bgbrew.co</a>
+          </div>
+        </div>
+        <figure class="reel reveal" data-reel>
+          <div class="reel-frame">
+            <a class="reel-poster" href="https://www.instagram.com/reel/DFHk7Cnz4T_/" target="_blank" rel="noopener" aria-label="범계탁주 8 인스타그램 영상 보기">
+              <img src="../img/reel-takju-8.jpg" width="720" height="1280" alt="막걸리 상자 사이에서 범계탁주 8을 마시는 모습 (영상 스틸)" data-en-alt="Drinking BG Takju 8 among stacked crates of makgeolli (film still)">
+              <span class="reel-play" aria-hidden="true"></span>
+              <span class="reel-link"><span data-en="Watch on Instagram &nearr;">인스타그램에서 영상 보기 &nearr;</span></span>
+            </a>
+            <div class="reel-embed">
+              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFHk7Cnz4T_/" data-instgrm-version="14"></blockquote>
+            </div>
+          </div>
+          <figcaption data-en="@bgbrew.co · 17 sec">인스타그램 @bgbrew.co · 17초</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
 
   <section class="sec dark" id="visit">
     <div class="wrap">
@@ -530,6 +630,7 @@
   </div>
 </footer>
 
+<script async src="https://www.instagram.com/embed.js"></script>
 <script>
 (function(){
   var header=document.querySelector('.site-header');
@@ -623,6 +724,25 @@
   });
 
   apply(stored());
+})();
+
+/* ── 인스타그램 릴스: 공식 임베드가 붙으면 썸네일 카드를 영상으로 교체 ── */
+(function(){
+  var reels=[].slice.call(document.querySelectorAll('[data-reel]'));
+  if(!reels.length) return;
+  reels.forEach(function(r){
+    var box=r.querySelector('.reel-embed');
+    if(!box) return;
+    var check=function(){
+      if(box.querySelector('iframe')) r.classList.add('is-on');
+    };
+    check();
+    if('MutationObserver' in window){
+      new MutationObserver(check).observe(box,{childList:true,subtree:true});
+    }
+    setTimeout(check,1500);
+    setTimeout(check,4000);
+  });
 })();
 </script>
 

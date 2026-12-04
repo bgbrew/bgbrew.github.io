@@ -304,6 +304,60 @@
   .dmore-card .s{font-family:var(--display);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3)}
   .dmore-card:hover{transform:translateY(-3px)}
   @media (prefers-reduced-motion:reduce){.dmore-card{transition:none}.dmore-card:hover{transform:none}}
+
+  /* ══ 스토리 — 인스타그램 @bgbrew.co 게시물에서 정리한 설명 ══ */
+  .dstory-grid{display:grid;gap:clamp(26px,3.6vw,54px)}
+  @media (min-width:900px){
+    .dstory-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(34px,5vw,72px);align-items:start}
+    .dstory-grid.solo{grid-template-columns:minmax(0,1fr)}
+  }
+  .dstory-body{margin-top:clamp(18px,2.4vw,26px);display:grid;gap:16px;max-width:44rem}
+  .dstory-body p{font-size:clamp(.98rem,1.4vw,1.08rem);line-height:1.95;color:var(--ink-2);letter-spacing:-.015em}
+  .dstory-body p:first-child{color:var(--ink);font-weight:500}
+  .dstory-body p:first-child::first-letter{color:var(--sage-deep)}
+  .dcredit{margin-top:22px;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+  .dstory-pics{display:grid;gap:clamp(12px,1.6vw,18px)}
+  .dstory-pics figure{margin:0;display:grid;gap:9px}
+  .dstory-pics img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cream-3)}
+  .dstory-pics figcaption{font-size:11.5px;color:var(--ink-3);line-height:1.62;letter-spacing:.01em}
+  @media (min-width:900px){.dstory-pics{margin-top:clamp(10px,1.4vw,18px)}}
+
+  /* ══ 영상 — 인스타그램 릴스 임베드 + 썸네일 대체 카드 ══ */
+  .dfilm{background:var(--cream-3)}
+  .dfilm-grid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+  @media (min-width:900px){
+    .dfilm-grid{grid-template-columns:minmax(0,1fr) minmax(0,400px);column-gap:clamp(34px,5vw,76px)}
+  }
+  .dfilm .sec-title .en{font-size:clamp(2.2rem,5.2vw,3.7rem)}
+  .dfilm-note{margin-top:18px;max-width:34rem;font-size:clamp(.94rem,1.3vw,1.04rem);line-height:1.88;color:var(--ink-3)}
+  .reel{width:100%;max-width:400px;margin:0 auto;justify-self:center}
+  .reel-frame{
+    position:relative;width:100%;border-radius:8px;overflow:hidden;background:var(--ink);
+    box-shadow:0 34px 64px -46px rgba(17,19,21,.8);
+  }
+  .reel-poster{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:var(--ink-2)}
+  .reel-poster img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+  .reel-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,14,0) 46%,rgba(11,13,14,.8) 100%)}
+  .reel-poster:hover img{transform:scale(1.035)}
+  .reel-play{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;
+    width:62px;height:62px;border-radius:50%;border:1px solid rgba(246,245,240,.68);
+    background:rgba(11,13,14,.42);display:grid;place-items:center;
+    transition:background .2s ease,transform .2s ease;
+  }
+  .reel-play::before{content:"";width:0;height:0;margin-left:4px;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:15px solid var(--cream)}
+  .reel-poster:hover .reel-play{background:rgba(96,152,128,.92);transform:translate(-50%,-50%) scale(1.06)}
+  .reel-link{
+    position:absolute;left:0;right:0;bottom:0;z-index:1;padding:15px 16px;display:flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:600;color:var(--cream);letter-spacing:-.01em;line-height:1.5;
+  }
+  .reel-embed{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+  .reel-embed blockquote{margin:0!important;min-width:0!important;max-width:100%!important}
+  .reel.is-on .reel-poster{display:none}
+  .reel.is-on .reel-frame{background:transparent;box-shadow:none;overflow:visible}
+  .reel.is-on .reel-embed{position:static;opacity:1;pointer-events:auto;overflow:visible}
+  .reel figcaption{margin-top:12px;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);text-align:center}
+  @media (prefers-reduced-motion:reduce){.reel-poster img,.reel-play{transition:none}.reel-poster:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -418,6 +472,59 @@
       </div>
     </div>
   </section>
+
+  <section class="sec dstory" id="story">
+    <div class="wrap">
+      <div class="dstory-grid">
+        <div class="reveal">
+          <p class="eyebrow" data-en="Story">Story · 이야기</p>
+          <h2 class="sec-title"><span class="en">Behind the Bottle</span><span class="kr" data-en="How it is made, and why">한 병이 되기까지</span></h2>
+          <div class="dstory-body">
+            <p data-en="Bright lemon with a quiet lift of dill on top: a glutinous-rice brew with a Western herb, made our own way.">상큼한 레몬의 산뜻함에 딜의 허브 향을 은은하게 얹었습니다. 찹쌀술 위에 서양 허브를 더한, 범계주조만의 방식입니다.</p>
+            <p data-en="Sweet and tart at once, it lands clean and finishes light, easy enough to ask for one more.">한 모금 마시면 새콤달콤하게 시작해 깔끔하게 떨어집니다. 무겁지 않아 기분 좋게 한 잔 더 이어집니다.</p>
+            <p data-en="With that much aroma it sits naturally beside seafood. It took the grand prize in the takju category at the 2026 Korea Liquor Awards.">향이 선명한 만큼 해산물 요리와 잘 어울립니다. 2026 대한민국주류대상에서 탁주부문 대상을 받은 술입니다.</p>
+          </div>
+          <p class="dcredit" data-en="Photos from our Instagram @bgbrew.co">사진 · 인스타그램 @bgbrew.co</p>
+        </div>
+        <div class="dstory-pics reveal">
+          <figure>
+            <img src="../img/ig-dillymon.jpg" width="900" height="1125" alt="레몬과 딜을 곁들여 놓은 딜리몬 탁주 두 병" data-en-alt="Two bottles of Dillimon takju with lemons and dill" loading="lazy">
+            <figcaption data-en="Dillimon with lemon and dill">레몬과 딜을 곁들인 딜리몬 탁주</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dfilm" id="film">
+    <div class="wrap">
+      <div class="dfilm-grid">
+        <div class="reveal">
+          <p class="eyebrow" data-en="Film">Film · 영상</p>
+          <h2 class="sec-title"><span class="en">On Camera</span><span class="kr" data-en="The bottle in motion">영상으로 보는 한 병</span></h2>
+          <p class="dfilm-note" data-en="A ten-second product film in the colours of lemon and dill, showing the aroma before the first pour.">레몬과 딜의 색을 그대로 담은 십 초의 제품 필름. 병을 따르기 전의 향을 먼저 보여줍니다.</p>
+          <div class="dcta">
+            <a class="btn btn-ink" href="https://www.instagram.com/reel/Da7ByzxStex/" target="_blank" rel="noopener" data-en="Watch on Instagram &nearr;">인스타그램에서 보기 &nearr;</a>
+            <a class="btn btn-line-ink" href="https://www.instagram.com/bgbrew.co/" target="_blank" rel="noopener" data-en="More films @bgbrew.co">영상 더 보기 @bgbrew.co</a>
+          </div>
+        </div>
+        <figure class="reel reveal" data-reel>
+          <div class="reel-frame">
+            <a class="reel-poster" href="https://www.instagram.com/reel/Da7ByzxStex/" target="_blank" rel="noopener" aria-label="딜리몬 탁주 인스타그램 영상 보기">
+              <img src="../img/reel-dillymon.jpg" width="720" height="1280" alt="레몬과 딜을 곁들인 딜리몬 탁주와 잔 (영상 스틸)" data-en-alt="Dillimon takju and a cup with lemon and dill (film still)">
+              <span class="reel-play" aria-hidden="true"></span>
+              <span class="reel-link"><span data-en="Watch on Instagram &nearr;">인스타그램에서 영상 보기 &nearr;</span></span>
+            </a>
+            <div class="reel-embed">
+              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Da7ByzxStex/" data-instgrm-version="14"></blockquote>
+            </div>
+          </div>
+          <figcaption data-en="@bgbrew.co · 10 sec">인스타그램 @bgbrew.co · 10초</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
 
 <section class="daward">
   <div class="wrap daward-in reveal">
@@ -549,6 +656,7 @@
   </div>
 </footer>
 
+<script async src="https://www.instagram.com/embed.js"></script>
 <script>
 (function(){
   var header=document.querySelector('.site-header');
@@ -642,6 +750,25 @@
   });
 
   apply(stored());
+})();
+
+/* ── 인스타그램 릴스: 공식 임베드가 붙으면 썸네일 카드를 영상으로 교체 ── */
+(function(){
+  var reels=[].slice.call(document.querySelectorAll('[data-reel]'));
+  if(!reels.length) return;
+  reels.forEach(function(r){
+    var box=r.querySelector('.reel-embed');
+    if(!box) return;
+    var check=function(){
+      if(box.querySelector('iframe')) r.classList.add('is-on');
+    };
+    check();
+    if('MutationObserver' in window){
+      new MutationObserver(check).observe(box,{childList:true,subtree:true});
+    }
+    setTimeout(check,1500);
+    setTimeout(check,4000);
+  });
 })();
 </script>
 

@@ -304,6 +304,60 @@
   .dmore-card .s{font-family:var(--display);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3)}
   .dmore-card:hover{transform:translateY(-3px)}
   @media (prefers-reduced-motion:reduce){.dmore-card{transition:none}.dmore-card:hover{transform:none}}
+
+  /* ══ 스토리 — 인스타그램 @bgbrew.co 게시물에서 정리한 설명 ══ */
+  .dstory-grid{display:grid;gap:clamp(26px,3.6vw,54px)}
+  @media (min-width:900px){
+    .dstory-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(34px,5vw,72px);align-items:start}
+    .dstory-grid.solo{grid-template-columns:minmax(0,1fr)}
+  }
+  .dstory-body{margin-top:clamp(18px,2.4vw,26px);display:grid;gap:16px;max-width:44rem}
+  .dstory-body p{font-size:clamp(.98rem,1.4vw,1.08rem);line-height:1.95;color:var(--ink-2);letter-spacing:-.015em}
+  .dstory-body p:first-child{color:var(--ink);font-weight:500}
+  .dstory-body p:first-child::first-letter{color:var(--sage-deep)}
+  .dcredit{margin-top:22px;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+  .dstory-pics{display:grid;gap:clamp(12px,1.6vw,18px)}
+  .dstory-pics figure{margin:0;display:grid;gap:9px}
+  .dstory-pics img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cream-3)}
+  .dstory-pics figcaption{font-size:11.5px;color:var(--ink-3);line-height:1.62;letter-spacing:.01em}
+  @media (min-width:900px){.dstory-pics{margin-top:clamp(10px,1.4vw,18px)}}
+
+  /* ══ 영상 — 인스타그램 릴스 임베드 + 썸네일 대체 카드 ══ */
+  .dfilm{background:var(--cream-3)}
+  .dfilm-grid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+  @media (min-width:900px){
+    .dfilm-grid{grid-template-columns:minmax(0,1fr) minmax(0,400px);column-gap:clamp(34px,5vw,76px)}
+  }
+  .dfilm .sec-title .en{font-size:clamp(2.2rem,5.2vw,3.7rem)}
+  .dfilm-note{margin-top:18px;max-width:34rem;font-size:clamp(.94rem,1.3vw,1.04rem);line-height:1.88;color:var(--ink-3)}
+  .reel{width:100%;max-width:400px;margin:0 auto;justify-self:center}
+  .reel-frame{
+    position:relative;width:100%;border-radius:8px;overflow:hidden;background:var(--ink);
+    box-shadow:0 34px 64px -46px rgba(17,19,21,.8);
+  }
+  .reel-poster{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:var(--ink-2)}
+  .reel-poster img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+  .reel-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,14,0) 46%,rgba(11,13,14,.8) 100%)}
+  .reel-poster:hover img{transform:scale(1.035)}
+  .reel-play{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;
+    width:62px;height:62px;border-radius:50%;border:1px solid rgba(246,245,240,.68);
+    background:rgba(11,13,14,.42);display:grid;place-items:center;
+    transition:background .2s ease,transform .2s ease;
+  }
+  .reel-play::before{content:"";width:0;height:0;margin-left:4px;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:15px solid var(--cream)}
+  .reel-poster:hover .reel-play{background:rgba(96,152,128,.92);transform:translate(-50%,-50%) scale(1.06)}
+  .reel-link{
+    position:absolute;left:0;right:0;bottom:0;z-index:1;padding:15px 16px;display:flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:600;color:var(--cream);letter-spacing:-.01em;line-height:1.5;
+  }
+  .reel-embed{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+  .reel-embed blockquote{margin:0!important;min-width:0!important;max-width:100%!important}
+  .reel.is-on .reel-poster{display:none}
+  .reel.is-on .reel-frame{background:transparent;box-shadow:none;overflow:visible}
+  .reel.is-on .reel-embed{position:static;opacity:1;pointer-events:auto;overflow:visible}
+  .reel figcaption{margin-top:12px;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);text-align:center}
+  @media (prefers-reduced-motion:reduce){.reel-poster img,.reel-play{transition:none}.reel-poster:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -416,6 +470,59 @@
       </div>
     </div>
   </section>
+
+  <section class="sec dstory" id="story">
+    <div class="wrap">
+      <div class="dstory-grid">
+        <div class="reveal">
+          <p class="eyebrow" data-en="Story">Story · 이야기</p>
+          <h2 class="sec-title"><span class="en">Behind the Bottle</span><span class="kr" data-en="How it is made, and why">한 병이 되기까지</span></h2>
+          <div class="dstory-body">
+            <p data-en="A yakju aged slowly with grapes, an old specialty of Anyang. It keeps the grain of traditional yakju and gains a quieter elegance from the fruit.">안양의 옛 특산물인 포도를 더해 천천히 숙성한 약주입니다. 전통 약주의 결을 지키면서 포도의 향으로 한층 우아해졌습니다.</p>
+            <p data-en="The nose opens softly; on the palate a faint fruitiness leads into a clean finish.">첫 향은 부드럽게 피어오르고, 입 안에서는 은은한 과실감과 깔끔한 마무리가 이어집니다.</p>
+            <p data-en="Serve it well chilled for freshness, or give the bottle a gentle swirl for more depth. It suits a gift, an anniversary or a table set for the evening.">차갑게 칠링하면 산뜻하게, 가볍게 흔들어 주면 더 풍부하게. 선물이나 기념일, 분위기 있는 식사 자리에 잘 어울립니다.</p>
+          </div>
+          <p class="dcredit" data-en="Photos from our Instagram @bgbrew.co">사진 · 인스타그램 @bgbrew.co</p>
+        </div>
+        <div class="dstory-pics reveal">
+          <figure>
+            <img src="../img/ig-yeonhwa.jpg" width="900" height="1125" alt="포도와 포도잎 사이에 놓인 안양연화 한 병" data-en-alt="A bottle of Anyang Yeonhwa among grapes and vines" loading="lazy">
+            <figcaption data-en="Anyang Yeonhwa with grapes">포도와 함께 놓인 안양연화</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dfilm" id="film">
+    <div class="wrap">
+      <div class="dfilm-grid">
+        <div class="reveal">
+          <p class="eyebrow" data-en="Film">Film · 영상</p>
+          <h2 class="sec-title"><span class="en">On Camera</span><span class="kr" data-en="The bottle in motion">영상으로 보는 한 병</span></h2>
+          <p class="dfilm-note" data-en="Ten seconds on the landscape drawn into the label: where the picture on the bottle comes from.">라벨에 담긴 안양의 풍경을 푸는 십 초. 한 병의 그림이 어디서 왔는지 보여줍니다.</p>
+          <div class="dcta">
+            <a class="btn btn-ink" href="https://www.instagram.com/reel/DbH3oQNxK13/" target="_blank" rel="noopener" data-en="Watch on Instagram &nearr;">인스타그램에서 보기 &nearr;</a>
+            <a class="btn btn-line-ink" href="https://www.instagram.com/bgbrew.co/" target="_blank" rel="noopener" data-en="More films @bgbrew.co">영상 더 보기 @bgbrew.co</a>
+          </div>
+        </div>
+        <figure class="reel reveal" data-reel>
+          <div class="reel-frame">
+            <a class="reel-poster" href="https://www.instagram.com/reel/DbH3oQNxK13/" target="_blank" rel="noopener" aria-label="안양연화 인스타그램 영상 보기">
+              <img src="../img/reel-yeonhwa.jpg" width="720" height="1280" alt="달과 산이 그려진 안양연화 라벨 접사 (영상 스틸)" data-en-alt="Close-up of the Anyang Yeonhwa label with its moon and mountains (film still)">
+              <span class="reel-play" aria-hidden="true"></span>
+              <span class="reel-link"><span data-en="Watch on Instagram &nearr;">인스타그램에서 영상 보기 &nearr;</span></span>
+            </a>
+            <div class="reel-embed">
+              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DbH3oQNxK13/" data-instgrm-version="14"></blockquote>
+            </div>
+          </div>
+          <figcaption data-en="@bgbrew.co · 10 sec">인스타그램 @bgbrew.co · 10초</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
 
 <section class="daward">
   <div class="wrap daward-in reveal">
@@ -546,6 +653,7 @@
   </div>
 </footer>
 
+<script async src="https://www.instagram.com/embed.js"></script>
 <script>
 (function(){
   var header=document.querySelector('.site-header');
@@ -639,6 +747,25 @@
   });
 
   apply(stored());
+})();
+
+/* ── 인스타그램 릴스: 공식 임베드가 붙으면 썸네일 카드를 영상으로 교체 ── */
+(function(){
+  var reels=[].slice.call(document.querySelectorAll('[data-reel]'));
+  if(!reels.length) return;
+  reels.forEach(function(r){
+    var box=r.querySelector('.reel-embed');
+    if(!box) return;
+    var check=function(){
+      if(box.querySelector('iframe')) r.classList.add('is-on');
+    };
+    check();
+    if('MutationObserver' in window){
+      new MutationObserver(check).observe(box,{childList:true,subtree:true});
+    }
+    setTimeout(check,1500);
+    setTimeout(check,4000);
+  });
 })();
 </script>
 
