@@ -376,6 +376,9 @@
   .facts .n{font-family:var(--display);font-size:11.5px;letter-spacing:.24em;color:var(--sage-deep)}
   .facts b{font-size:14.5px;font-weight:600;letter-spacing:-.025em;line-height:1.4}
   .facts span{font-size:12.5px;color:var(--ink-3)}
+  .facts .emblem{display:none}
+  .facts .numline{display:flex;align-items:center;gap:9px}
+  .facts .numline .emblem{display:block;width:26px;height:26px;flex:none;filter:drop-shadow(0 2px 5px rgba(17,19,21,.18))}
 
   /* ── OUR BREWS ── */
   .brews-sec{background:var(--cream-2)}
@@ -401,6 +404,16 @@
     padding:4px 8px;border-radius:2px;line-height:1.3;
   }
   .brew-badges span.alt{background:rgba(17,19,21,.9);color:var(--cream)}
+  .brew-award{
+    position:absolute;right:12px;top:12px;width:clamp(62px,5.6vw,84px);height:clamp(62px,5.6vw,84px);
+    display:block;pointer-events:none;
+  }
+  .brew-award>img{
+    width:100%;height:100%;aspect-ratio:auto;object-fit:contain;display:block;transform:none;
+    filter:drop-shadow(0 8px 18px rgba(17,19,21,.36));
+  }
+  .brew:hover .brew-award>img{transform:none}
+  @media (max-width:639px){.brew-award{width:60px;height:60px;right:10px;top:10px}}
   .brew-body{padding:18px 18px 22px;display:grid;gap:5px;align-content:start;flex:1}
   .brew-idx{font-family:var(--display);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sage-deep)}
   .brew h3{font-family:var(--kr-display);font-size:1.18rem;font-weight:600;letter-spacing:-.01em;line-height:1.45}
@@ -760,8 +773,8 @@
   <div class="facts">
     <div class="wrap">
       <ul>
-        <li><span class="n">01</span><b data-en="2025 Korea Liquor Awards">2025 대한민국 주류대상</b><span data-en="Grand Prize, Takju · Seire">탁주부문 대상 · 세이레</span></li>
-        <li><span class="n">02</span><b data-en="2026 Korea Liquor Awards">2026 대한민국 주류대상</b><span data-en="Grand Prize, Takju · Dillimon">탁주부문 대상 · 딜리몬</span></li>
+        <li><span class="numline"><span class="n">01</span><img class="emblem" src="img/emblem-2025-grand.png" width="26" height="26" alt="" data-ko-alt="2025 대한민국 주류대상 대상 엠블럼" data-en-alt="2025 Korea Liquor Awards grand prize emblem"></span><b data-en="2025 Korea Liquor Awards">2025 대한민국 주류대상</b><span data-en="Grand Prize, Takju · Seire">탁주부문 대상 · 세이레</span></li>
+        <li><span class="numline"><span class="n">02</span><img class="emblem" src="img/emblem-2026-grand.png" width="26" height="26" alt="" data-ko-alt="2026 대한민국 주류대상 대상 엠블럼" data-en-alt="2026 Korea Liquor Awards grand prize emblem"></span><b data-en="2026 Korea Liquor Awards">2026 대한민국 주류대상</b><span data-en="Grand Prize, Takju · Dillimon">탁주부문 대상 · 딜리몬</span></li>
         <li><span class="n">03</span><b data-en="2026 Our Sool Awards">2026 우리술어워즈</b><span data-en="Excellence, Adjuncts · Anyang Yeonhwa">부재료부문 우수상 · 안양연화</span></li>
         <li><span class="n">04</span><b data-en="Anyang&rsquo;s only">안양에서 유일한</b><span data-en="makgeolli brewery">막걸리 양조장</span></li>
       </ul>
@@ -806,6 +819,7 @@
 
         <article class="brew reveal">
           <figure class="brew-fig">
+            <span class="brew-award"><img src="img/emblem-2026-grand.png" width="176" height="176" alt="2026 대한민국 주류대상 탁주부문 대상 엠블럼" data-en-alt="2026 Korea Liquor Awards grand prize emblem" loading="lazy"></span>
             <div class="brew-badges"><span data-en="2026 Korea Liquor Awards &middot; Grand Prize, Takju">2026 대한민국 주류대상 탁주부문 대상</span></div>
             <img src="img/p-dillymon.jpg" width="900" height="1125" alt="스튜디오 조명 아래에 세워 둔 딜리몬 탁주 병" loading="lazy">
           </figure>
@@ -820,6 +834,7 @@
 
         <article class="brew reveal">
           <figure class="brew-fig">
+            <span class="brew-award"><img src="img/emblem-2025-grand.png" width="176" height="176" alt="2025 대한민국 주류대상 탁주부문 대상 엠블럼" data-en-alt="2025 Korea Liquor Awards grand prize emblem" loading="lazy"></span>
             <div class="brew-badges"><span data-en="2025 Korea Liquor Awards &middot; Grand Prize, Takju">2025 대한민국 주류대상 탁주부문 대상</span></div>
             <img src="img/p-seire.jpg" width="900" height="1125" alt="세이레 탁주 병" loading="lazy">
           </figure>
