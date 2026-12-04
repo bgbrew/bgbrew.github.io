@@ -737,29 +737,30 @@
   apply(stored());
 })();
 
-/* ── 인스타그램 릴스: 공식 임베드가 실제 영상 높이로 렌더되면 썸네일 카드를 영상으로 교체 ── */
+/* ── 인스타그램 릴스: 공식 임베드가 실제 영상 높이로 안정되면 썸네일 카드를 영상으로 교체 ── */
 (function(){
   var reels=[].slice.call(document.querySelectorAll('[data-reel]'));
   if(!reels.length) return;
-  var MIN=240;  /* 오류·삭제 안내는 높이 0~2px로 붕괴하므로 그보다 큰 높이가 잡힐 때만 실영상으로 본다 */
+  var MIN=240;  /* 오류·삭제 안내는 높이 0~2px로 붕괴한다. 로드 직후 기본 높이로 잠시 커졌다가 줄어들므로 연속 4회 확인한다 */
   reels.forEach(function(r){
     var box=r.querySelector('.reel-embed');
     if(!box) return;
-    var ticks=0, timer=null;
-    function measure(){
-      var f=box.querySelector('iframe');
-      if(f){
-        var h=Math.max(parseFloat(f.getAttribute('height'))||0, f.getBoundingClientRect().height||0);
-        if(h>=MIN){ r.classList.add('is-on'); stop(); return; }
-      }
-      if(++ticks>40) stop();
+    var up=0, down=0, ticks=0, timer=null;
+    function sample(){
+      var f=box.querySelector('iframe'), h=0;
+      if(f) h=Math.max(parseFloat(f.getAttribute('height'))||0, f.getBoundingClientRect().height||0);
+      if(h>=MIN){ up++; down=0; }
+      else { down++; up=0; }
+      if(up>=4) r.classList.add('is-on');
+      else if(down>=4) r.classList.remove('is-on');
+      if(++ticks>=50) stop();
     }
     function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-    timer=setInterval(measure,600);
-    measure();
+    timer=setInterval(sample,700);
+    sample();
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ measure(); io.disconnect(); } });
+        es.forEach(function(e){ if(e.isIntersecting){ sample(); io.disconnect(); } });
       },{rootMargin:'200px'});
       io.observe(r);
     }
