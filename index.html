@@ -238,6 +238,7 @@
     position:relative;z-index:2;display:block;width:100%;height:auto;
     filter:drop-shadow(0 0 10px rgba(248,247,242,.55)) drop-shadow(0 0 30px rgba(248,247,242,.3));
   }
+  .hero-logo img{display:block;width:100%;height:auto}
   .hero-title{
     font-family:var(--kr-display);font-size:clamp(1.5rem,4.2vw,2.6rem);
     font-weight:700;line-height:1.4;letter-spacing:-.02em;
@@ -405,6 +406,7 @@
   .brew h3{font-family:var(--kr-display);font-size:1.18rem;font-weight:600;letter-spacing:-.01em;line-height:1.45}
   .brew h3 em{font-style:normal;font-family:var(--display);font-size:.8rem;font-weight:500;letter-spacing:.18em;color:var(--ink-3);margin-left:7px;vertical-align:middle}
   .brew-spec{font-family:var(--display);font-size:13px;letter-spacing:.1em;color:var(--ink-2);text-transform:uppercase}
+  .brew-spec .brew-life{font-family:var(--body);font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink-3);white-space:nowrap}
   .brew-mat{font-size:12px;color:var(--sage-deep);letter-spacing:-.01em}
   .brew-desc{font-size:13px;line-height:1.72;color:var(--ink-3);margin-top:5px}
   .brews-note{margin-top:clamp(22px,3vw,32px);font-size:12.5px;color:var(--ink-3);line-height:1.75;max-width:52rem}
@@ -596,7 +598,10 @@
 
     <div class="hero-inner">
       <div class="hero-mark">
-        <img class="hero-logo" src="img/logo-hero-original.png" alt="범계주조 BEOMGYE BREWERY — LOCAL KOREAN SOOL" width="1280" height="601" decoding="async" fetchpriority="high" data-en-alt="Beomgye Brewery — local Korean sool">
+        <picture class="hero-logo">
+          <source srcset="img/logo-hero.webp" type="image/webp">
+          <img src="img/logo-hero-original.png" alt="범계주조 BEOMGYE BREWERY — LOCAL KOREAN SOOL" width="1280" height="601" decoding="async" fetchpriority="high" data-en-alt="Beomgye Brewery — local Korean sool">
+        </picture>
       </div>
 
       <h1 class="hero-title" data-en="Brewed in Anyang<br>A little unfamiliar sool">안양에서 빚는,<br>조금 낯선 우리술</h1>
@@ -769,7 +774,7 @@
       <div class="reveal">
         <p class="eyebrow" data-en="Our Brews · Sool">Our Brews · 우리술</p>
         <h2 class="sec-title"><span class="en">Our Brews</span><span class="kr" data-en="Six sool">여섯 가지 술</span></h2>
-        <p class="sec-sub" data-en="Different strengths, different methods, different tables. ABV and volume follow the label.">도수도, 빚는 방식도, 어울리는 안주도 다릅니다. 라벨의 도수와 용량은 제품 기준입니다.</p>
+        <p class="sec-sub" data-en="Different strengths, different methods, different tables. ABV, volume and shelf life follow the label.">도수도, 빚는 방식도, 어울리는 안주도 다릅니다. 라벨의 도수·용량·소비기한은 제품 기준입니다.</p>
       </div>
 
       <div class="brews">
@@ -780,7 +785,7 @@
           <div class="brew-body">
             <p class="brew-idx">01 / Takju</p>
             <h3 data-en="BG Takju 5">범계탁주 5 <em>BG Takju 5</em></h3>
-            <p class="brew-spec">5% ABV</p>
+            <p class="brew-spec">5% ABV · 600ml · <span class="brew-life" data-en="Shelf life 60 days">소비기한 60일</span></p>
             <p class="brew-mat" data-en="An easy first glass">가볍게 시작하는 한 잔</p>
             <p class="brew-desc" data-en="Tart like yogurt, lightly sparkling &mdash; a low-alcohol takju that even someone who does not usually drink can start with one glass.">요거트를 닮은 새콤함과 가벼운 탄산. 술을 즐기지 않던 사람도 한 잔으로 시작할 수 있는 저도수 탁주입니다.</p>
           </div>
@@ -793,9 +798,9 @@
           <div class="brew-body">
             <p class="brew-idx">02 / Takju</p>
             <h3 data-en="BG Takju 8">범계탁주 8 <em>BG Takju 8</em></h3>
-            <p class="brew-spec">8% ABV · 750ml</p>
+            <p class="brew-spec">8% ABV · 750ml · <span class="brew-life" data-en="Shelf life 30 days">소비기한 30일</span></p>
             <p class="brew-mat" data-en="For the everyday table">매일의 식탁에</p>
-            <p class="brew-desc" data-en="The place of the makgeolli you know: rich and filling, a daily takju for the everyday table. Best within 30 days.">익숙한 막걸리의 자리. 진하고 든든하게, 매일의 식탁에 놓이는 데일리 탁주입니다. 소비기한 30일.</p>
+            <p class="brew-desc" data-en="The place of the makgeolli you know: rich and filling, a daily takju for the everyday table.">익숙한 막걸리의 자리. 진하고 든든하게, 매일의 식탁에 놓이는 데일리 탁주입니다.</p>
           </div>
         </article>
 
@@ -807,7 +812,7 @@
           <div class="brew-body">
             <p class="brew-idx">03 / Takju</p>
             <h3 data-en="Dillimon Takju">딜리몬 탁주 <em>Dillymon</em></h3>
-            <p class="brew-spec">11% ABV · 500ml</p>
+            <p class="brew-spec">11% ABV · 500ml · <span class="brew-life" data-en="Shelf life 150 days">소비기한 150일</span></p>
             <p class="brew-mat" data-en="w/ dill · lemon">w/ 딜 · 레몬</p>
             <p class="brew-desc" data-en="Western dill and lemon over a glutinous-rice brew. Fragrant, bright acidity, then a round sweetness. It sits well with seafood.">서양 허브 딜과 레몬을 찹쌀술에 얹었습니다. 향긋하고 선명한 산미, 뒤따르는 둥근 단맛. 해산물 요리와 잘 어울립니다.</p>
           </div>
@@ -821,7 +826,7 @@
           <div class="brew-body">
             <p class="brew-idx">04 / Takju</p>
             <h3 data-en="Seire Takju">세이레 탁주 <em>Seire</em></h3>
-            <p class="brew-spec">11% ABV · 500ml</p>
+            <p class="brew-spec">11% ABV · 500ml · <span class="brew-life" data-en="Shelf life 150 days">소비기한 150일</span></p>
             <p class="brew-mat" data-en="w/ pine needle · ginger">w/ 솔잎 · 생강</p>
             <p class="brew-desc" data-en="Three times seven days make twenty-one. A glutinous-rice takju fermented for 21 days, with the adjuncts left to settle. Pine and ginger rise gently; the sweet weight of glutinous rice stays.">일곱 날이 세 번 모여 스물하루. 21일을 발효하고 부재료를 더 숙성한 찹쌀 탁주. 솔잎과 생강의 향이 은은하게 올라오고, 찹쌀의 단맛이 묵직하게 남습니다.</p>
           </div>
@@ -835,9 +840,9 @@
           <div class="brew-body">
             <p class="brew-idx">05 / Yakju</p>
             <h3 data-en="Anyang Yeonhwa">안양연화 <em>Anyang Yeonhwa</em></h3>
-            <p class="brew-spec">12% ABV · 500ml</p>
+            <p class="brew-spec">12% ABV · 500ml · <span class="brew-life" data-en="Shelf life 180 days">소비기한 180일</span></p>
             <p class="brew-mat" data-en="w/ Anyang grapes">w/ 안양 포도</p>
-            <p class="brew-desc" data-en="A grape yakju brewed from the old specialty of Anyang. A first sip as fresh as white wine, then the savory depth of rice sool. Keep chilled; best within 180 days.">안양의 옛 특산물인 포도로 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관, 소비기한 180일.</p>
+            <p class="brew-desc" data-en="A grape yakju brewed from the old specialty of Anyang. A first sip as fresh as white wine, then the savory depth of rice sool. Keep chilled.">안양의 옛 특산물인 포도로 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관을 권합니다.</p>
           </div>
         </article>
 
@@ -848,7 +853,7 @@
           <div class="brew-body">
             <p class="brew-idx">06 / Yakju</p>
             <h3 data-en="Daeho Gwahaju">대호 과하주 <em>Daeho Gwahaju</em></h3>
-            <p class="brew-spec">15% ABV · 500ml</p>
+            <p class="brew-spec">15% ABV · 500ml · <span class="brew-life" data-en="Shelf life 365 days">소비기한 365일</span></p>
             <p class="brew-mat" data-en="w/ distilled soju">w/ 증류식 소주</p>
             <p class="brew-desc" data-en="True to its old name &mdash; the drink that outlasts summer. We add our own distilled soju for less sweetness and deeper flavor. Serve with mild, herbal dishes.">‘여름을 견디는 술’이라는 옛 이름 그대로. 직접 내린 증류식 소주를 더해 당도는 낮추고 풍미는 깊게. 나물처럼 슴슴한 안주에.</p>
           </div>
