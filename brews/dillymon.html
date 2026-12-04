@@ -752,22 +752,32 @@
   apply(stored());
 })();
 
-/* ── 인스타그램 릴스: 공식 임베드가 붙으면 썸네일 카드를 영상으로 교체 ── */
+/* ── 인스타그램 릴스: 공식 임베드가 실제 영상 높이로 렌더되면 썸네일 카드를 영상으로 교체 ── */
 (function(){
   var reels=[].slice.call(document.querySelectorAll('[data-reel]'));
   if(!reels.length) return;
+  var MIN=240;  /* 오류·삭제 안내는 높이 0~2px로 붕괴하므로 그보다 큰 높이가 잡힐 때만 실영상으로 본다 */
   reels.forEach(function(r){
     var box=r.querySelector('.reel-embed');
     if(!box) return;
-    var check=function(){
-      if(box.querySelector('iframe')) r.classList.add('is-on');
-    };
-    check();
-    if('MutationObserver' in window){
-      new MutationObserver(check).observe(box,{childList:true,subtree:true});
+    var ticks=0, timer=null;
+    function measure(){
+      var f=box.querySelector('iframe');
+      if(f){
+        var h=Math.max(parseFloat(f.getAttribute('height'))||0, f.getBoundingClientRect().height||0);
+        if(h>=MIN){ r.classList.add('is-on'); stop(); return; }
+      }
+      if(++ticks>40) stop();
     }
-    setTimeout(check,1500);
-    setTimeout(check,4000);
+    function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+    timer=setInterval(measure,600);
+    measure();
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ measure(); io.disconnect(); } });
+      },{rootMargin:'200px'});
+      io.observe(r);
+    }
   });
 })();
 </script>
