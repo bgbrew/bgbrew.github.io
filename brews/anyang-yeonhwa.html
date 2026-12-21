@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>안양연화 Anyang Yeonhwa — 범계주조 BEOMGYE BREWERY</title>
-<meta name="description" content="안양의 옛 특산물인 포도로 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관을 권합니다.">
+<meta name="description" content="과거 포도로 유명했던 안양의 명맥을 이어가고자 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관을 권합니다.">
 <meta name="theme-color" content="#111315">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="범계주조 BEOMGYE BREWERY">
 <meta property="og:title" content="안양연화 Anyang Yeonhwa — 범계주조 BEOMGYE BREWERY">
-<meta property="og:description" content="안양의 옛 특산물인 포도로 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관을 권합니다.">
+<meta property="og:description" content="과거 포도로 유명했던 안양의 명맥을 이어가고자 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관을 권합니다.">
 <meta property="og:image" content="https://bgbrew.co/img/p-yeonhwa.jpg">
 <meta property="og:url" content="https://bgbrew.co/brews/anyang-yeonhwa.html">
 <link rel="canonical" href="https://bgbrew.co/brews/anyang-yeonhwa.html">
@@ -22,7 +22,7 @@
   "name": "안양연화",
   "alternateName": "Anyang Yeonhwa",
   "image": "https://bgbrew.co/img/p-yeonhwa.jpg",
-  "description": "안양의 옛 특산물인 포도로 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관을 권합니다.",
+  "description": "과거 포도로 유명했던 안양의 명맥을 이어가고자 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관을 권합니다.",
   "category": "약주",
   "brand": {"@type": "Brand", "name": "범계주조 BEOMGYE BREWERY"}
 }
@@ -361,6 +361,34 @@
   .reel.is-on .reel-embed{position:static;opacity:1;pointer-events:auto;overflow:visible}
   .reel figcaption{margin-top:12px;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);text-align:center}
   @media (prefers-reduced-motion:reduce){.reel-poster img,.reel-play{transition:none}.reel-poster:hover img{transform:none}}
+
+  /* ══ 상세페이지 — 판매처·공유용 이미지 미리보기 및 저장 ══ */
+  .ddetail{background:var(--cream-2)}
+  .ddetail-sub{margin-top:18px;max-width:40rem;font-size:clamp(.94rem,1.3vw,1.04rem);line-height:1.88;color:var(--ink-3)}
+  .ddetail-card{
+    position:relative;margin:clamp(24px,3.2vw,36px) auto 0;max-width:640px;
+    background:var(--ink);border:1px solid rgba(17,19,21,.1);border-radius:6px;
+    box-shadow:0 34px 64px -46px rgba(17,19,21,.65);overflow:hidden;
+  }
+  .ddetail-frame{position:relative;max-height:clamp(360px,58vh,620px);overflow:hidden;cursor:pointer;transition:max-height .35s ease}
+  .ddetail-frame img{width:100%;height:auto;display:block}
+  .ddetail-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,rgba(17,19,21,0) 0%,rgba(17,19,21,.88) 100%);pointer-events:none;transition:opacity .3s ease}
+  .ddetail-hint{position:absolute;left:0;right:0;bottom:20px;z-index:1;padding:0 16px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.02em;color:rgba(246,245,240,.82);pointer-events:none}
+  .ddetail-view.is-open .ddetail-frame{max-height:none;cursor:default}
+  .ddetail-view.is-open .ddetail-frame::after{opacity:0}
+  .ddetail-view.is-open .ddetail-hint{display:none}
+  .ddetail-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(16px,2.4vw,22px)}
+  .ddetail-bar .btn{cursor:pointer;font-family:inherit}
+  .ddetail-toggle svg{width:14px;height:14px;transition:transform .3s ease}
+  .ddetail-view.is-open .ddetail-toggle svg{transform:rotate(180deg)}
+  .ddetail-toggle .when-open{display:none}
+  .ddetail-view.is-open .ddetail-toggle .when-open{display:inline}
+  .ddetail-view.is-open .ddetail-toggle .when-closed{display:none}
+  .ddetail-meta{margin-top:16px;text-align:center;font-size:11.5px;line-height:1.8;color:var(--ink-3);letter-spacing:.01em}
+  .ddetail-meta .num{font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+  .ddetail-meta a{margin-left:10px;color:var(--sage-deep);font-weight:600;border-bottom:1px solid rgba(96,152,128,.4);padding-bottom:1px}
+  .ddetail-meta a:hover{color:var(--ink);border-color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){.ddetail-frame,.ddetail-toggle svg,.ddetail-frame::after{transition:none}}
 </style>
 </head>
 <body>
@@ -432,12 +460,12 @@
         <div class="dinfo reveal">
           <p class="eyebrow">Our Brews · 05 / Yakju</p>
           <h1 class="dtitle" data-en="Anyang Yeonhwa">안양연화 <em>Anyang Yeonhwa</em></h1>
-          <p class="dtag" data-en="w/ Anyang grapes">w/ 안양 포도</p>
+          <p class="dtag" data-en="w/ grapes">w/ 포도</p>
           <dl class="dspec">
             <div><dt data-en="ABV">도수</dt><dd>12% ABV</dd></div>
             <div><dt data-en="Volume">용량</dt><dd>500ml</dd></div>
             <div><dt data-en="Type">종류</dt><dd data-en="Yakju">약주</dd></div>
-            <div><dt data-en="Adjuncts">부재료</dt><dd data-en="Anyang grapes">안양 포도</dd></div>
+            <div><dt data-en="Adjuncts">부재료</dt><dd data-en="Grapes">포도</dd></div>
             <div><dt data-en="Shelf life">소비기한</dt><dd data-en="180 days">180일</dd></div>
             <div><dt data-en="Storage">보관</dt><dd data-en="Keep chilled">냉장 보관을 권합니다</dd></div>
           </dl>
@@ -459,9 +487,9 @@
 
       <div class="dtaste-grid has-graph">
         <div class="dtaste-body reveal">
-          <p class="dnote" data-en="A grape yakju brewed from the old specialty of Anyang. A first sip as fresh as white wine, then the savory depth of rice sool. Keep chilled.">안양의 옛 특산물인 포도로 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관을 권합니다.</p>
+          <p class="dnote" data-en="A grape yakju brewed to carry on Anyang&rsquo;s heritage as a town once famous for grapes. A first sip as fresh as white wine, then the savory depth of rice sool. Keep chilled.">과거 포도로 유명했던 안양의 명맥을 이어가고자 빚은 포도 약주. 화이트와인처럼 산뜻한 첫맛 뒤로 쌀술의 고소함이 남습니다. 냉장 보관을 권합니다.</p>
           <ul class="dchips">
-          <li data-en="Anyang grapes">안양 포도</li>
+          <li data-en="Grape yakju">포도 약주</li>
           <li data-en="Fresh as white wine">화이트와인처럼 산뜻한 첫맛</li>
           <li data-en="Savory rice sool">쌀술의 고소함</li>
           </ul>
@@ -481,7 +509,7 @@
           <p class="eyebrow" data-en="Story">Story · 이야기</p>
           <h2 class="sec-title"><span class="en">Behind the Bottle</span><span class="kr" data-en="How it is made, and why">한 병이 되기까지</span></h2>
           <div class="dstory-body">
-            <p data-en="A yakju aged slowly with grapes, an old specialty of Anyang. It keeps the grain of traditional yakju and gains a quieter elegance from the fruit.">안양의 옛 특산물인 포도를 더해 천천히 숙성한 약주입니다. 전통 약주의 결을 지키면서 포도의 향으로 한층 우아해졌습니다.</p>
+            <p data-en="A yakju aged slowly with grapes, brewed to carry on the memory of Anyang, once famous for its grapes. It keeps the grain of traditional yakju and gains a quieter elegance from the fruit.">포도로 유명했던 안양의 기억을 이어가고자 포도를 더해 천천히 숙성한 약주입니다. 전통 약주의 결을 지키면서 포도의 향으로 한층 우아해졌습니다.</p>
             <p data-en="The nose opens softly; on the palate a faint fruitiness leads into a clean finish.">첫 향은 부드럽게 피어오르고, 입 안에서는 은은한 과실감과 깔끔한 마무리가 이어집니다.</p>
             <p data-en="Serve it well chilled for freshness, or give the bottle a gentle swirl for more depth. It suits a gift, an anniversary or a table set for the evening.">차갑게 칠링하면 산뜻하게, 가볍게 흔들어 주면 더 풍부하게. 선물이나 기념일, 분위기 있는 식사 자리에 잘 어울립니다.</p>
           </div>
@@ -568,6 +596,37 @@
         <a class="btn btn-cream" href="../index.html#visit" data-en="Visit guide">매장 방문 안내</a>
         <a class="btn btn-line" href="tel:050713403857" data-en="Enquire 0507-1340-3857">구매 문의 0507-1340-3857</a>
         <a class="btn btn-line" href="https://m.booking.naver.com/booking/13/bizes/1605709/items/7474161?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener" data-en="Naver Booking">네이버 예약</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ddetail" id="detail">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow" data-en="Detail page">Detail page · 상세페이지</p>
+        <h2 class="sec-title"><span class="en">Detail Page</span><span class="kr" data-en="The whole story, on one page">한 장으로 보는 안양연화</span></h2>
+        <p class="ddetail-sub" data-en="The product detail page made for shops and sharing. Unfold it to preview, or save the image.">판매처 등록과 공유에 쓰는 상세페이지입니다. 펼쳐서 미리 보고, 이미지를 저장해 보세요.</p>
+      </div>
+
+      <div class="ddetail-view reveal" id="detail-view">
+        <div class="ddetail-card">
+          <div class="ddetail-frame" id="detail-frame">
+            <img src="../img/detail/anyang-yeonhwa-detail.jpg" width="1720" height="7936" alt="안양연화 상세페이지" data-en-alt="Anyang Yeonhwa detail page" loading="lazy">
+            <span class="ddetail-hint" data-en="Preview · tap to unfold">미리보기 · 눌러서 펼치기</span>
+          </div>
+        </div>
+        <div class="ddetail-bar">
+          <button class="btn btn-ink ddetail-toggle" type="button" aria-expanded="false" aria-controls="detail-view">
+            <span class="when-closed" data-en="Unfold the full page">상세페이지 펼치기</span>
+            <span class="when-open" data-en="Collapse">접기</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <a class="btn btn-line-ink" href="../img/detail/anyang-yeonhwa-detail.jpg" download="범계주조_안양연화_상세페이지.jpg">
+            <span data-en="Save image">이미지 저장</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <p class="ddetail-meta"><span class="num">1720 × 7936 px · JPG · 1.2 MB</span><a href="../img/detail/anyang-yeonhwa-detail.jpg" target="_blank" rel="noopener" data-en="Open original image ↗">원본 이미지 새 창으로 보기 ↗</a></p>
       </div>
     </div>
   </section>
@@ -780,6 +839,22 @@
       io.observe(r);
     }
   });
+})();
+
+/* ── 상세페이지 이미지: 펼치기/접기 ── */
+(function(){
+  var view=document.getElementById('detail-view');
+  if(!view) return;
+  var toggle=view.querySelector('.ddetail-toggle');
+  var frame=view.querySelector('.ddetail-frame');
+  if(!toggle||!frame) return;
+  function setOpen(open){
+    view.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(!open){ frame.scrollIntoView({block:'nearest'}); }
+  }
+  toggle.addEventListener('click',function(){ setOpen(!view.classList.contains('is-open')); });
+  frame.addEventListener('click',function(){ setOpen(!view.classList.contains('is-open')); });
 })();
 </script>
 
